@@ -1,0 +1,53 @@
+# ==============================================================================
+# Security: NEVER commit API keys, secrets, or real patient data (PHI/PII)
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
+secrets.yaml
+credentials.json
+*_secret*
+*_apikey*
+*.phi.*
+real_patient_*
+local_mimic*/
+mimic_converted_*.csv
+*mimic*.csv
+*mimic*.csv.gz
+*mimic*.zip
+*athena*.zip
+vocabulary_download_*
+CONCEPT*.csv
+
+# Node / Frontend
+node_modules/
+web/node_modules/
+web/dist/
+web/.vite/
+*.tsbuildinfo
+*.local
+*.bak
+chrome-tmp-profile/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*

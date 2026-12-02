@@ -1,0 +1,3602 @@
+[
+  {
+    "case_id": "SYN-001",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-02-09",
+    "clinical_note": "SOAP: Fever 38.6°C with chills and malaise. Antipyretic initiated; admitted for febrile observation.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Panadol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QID",
+        "route": "PO",
+        "start_date": "2026-02-19",
+        "days_supply": 2,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Scanol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QID",
+        "route": "PO",
+        "start_date": "2026-02-19",
+        "days_supply": 10,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Fever / Pyrexia",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0001",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-002",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-01-17",
+    "clinical_note": "SOAP: Dysuria, fever 38.4°C, U/A pyuria (>100 WBC/HPF). Acute UTI; empiric oral antibiotic initiated.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Augmentin 1g Tab",
+        "dose": "1000 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-01-27",
+        "days_supply": 2,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Curam 1000mg F.C. Tab",
+        "dose": "1000 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-01-27",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Bacterial Infection",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0002",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-003",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-02-16",
+    "clinical_note": "SOAP: Epigastric burning pain and acid reflux. Oral PPI initiated for gastroprotection.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-26",
+        "days_supply": 2,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Esomeprazole 40mg Cap",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-26",
+        "days_supply": 10,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "GERD / GI Prophylaxis",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0003",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-004",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-01-27",
+    "clinical_note": "SOAP: Post-infusion nausea and two episodes of emesis. Oral antiemetic started.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Zofran 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-06",
+        "days_supply": 2,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Setron 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-06",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Nausea / Vomiting",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0004",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-005",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-01-28",
+    "clinical_note": "SOAP: Known essential hypertension for 6 years, BP 136/82 mmHg. Maintain home antihypertensive.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Cozaar 50mg Tab",
+        "dose": "50 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-23",
+        "days_supply": 2,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Losartan 50mg Tab",
+        "dose": "50 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-23",
+        "days_supply": 10,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0005",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-006",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-01-12",
+    "clinical_note": "SOAP: Pruritic maculopapular rash over trunk post-treatment. Oral antihistamine started.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Zyrtec 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-22",
+        "days_supply": 4,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Cetirizine 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-23",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Allergic Reaction / Skin Rash",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0006",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-007",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-01-28",
+    "clinical_note": "SOAP: Fever 38.6°C with chills and malaise. Antipyretic initiated; admitted for febrile observation.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Panadol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QID",
+        "route": "PO",
+        "start_date": "2026-02-07",
+        "days_supply": 4,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Scanol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QID",
+        "route": "PO",
+        "start_date": "2026-02-08",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Fever / Pyrexia",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0007",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-008",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-02-17",
+    "clinical_note": "SOAP: Dysuria, fever 38.4°C, U/A pyuria (>100 WBC/HPF). Acute UTI; empiric oral antibiotic initiated.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Augmentin 1g Tab",
+        "dose": "1000 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-27",
+        "days_supply": 2,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Curam 1000mg F.C. Tab",
+        "dose": "1000 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-28",
+        "days_supply": 7,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Bacterial Infection",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0008",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-009",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-01-17",
+    "clinical_note": "SOAP: Epigastric burning pain and acid reflux. Oral PPI initiated for gastroprotection.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-27",
+        "days_supply": 2,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Esomeprazole 40mg Cap",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-27",
+        "days_supply": 7,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "GERD / GI Prophylaxis",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0009",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-010",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-01-06",
+    "clinical_note": "SOAP: Post-infusion nausea and two episodes of emesis. Oral antiemetic started.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Zofran 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-01-16",
+        "days_supply": 2,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Setron 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-01-17",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Nausea / Vomiting",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0010",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-011",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-02-06",
+    "clinical_note": "SOAP: Known essential hypertension for 6 years, BP 136/82 mmHg. Maintain home antihypertensive.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Cozaar 50mg Tab",
+        "dose": "50 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-01",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Losartan 50mg Tab",
+        "dose": "50 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-02",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0011",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-012",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-02-15",
+    "clinical_note": "SOAP: Pruritic maculopapular rash over trunk post-treatment. Oral antihistamine started.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Zyrtec 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-25",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Cetirizine 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-25",
+        "days_supply": 7,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Allergic Reaction / Skin Rash",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0012",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-013",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-01-05",
+    "clinical_note": "SOAP: Fever 38.6°C with chills and malaise. Antipyretic initiated; admitted for febrile observation.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Panadol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QID",
+        "route": "PO",
+        "start_date": "2026-01-15",
+        "days_supply": 4,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Scanol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QID",
+        "route": "PO",
+        "start_date": "2026-01-16",
+        "days_supply": 10,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Fever / Pyrexia",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0013",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-014",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-02-08",
+    "clinical_note": "SOAP: Dysuria, fever 38.4°C, U/A pyuria (>100 WBC/HPF). Acute UTI; empiric oral antibiotic initiated.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Augmentin 1g Tab",
+        "dose": "1000 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-18",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Curam 1000mg F.C. Tab",
+        "dose": "1000 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-18",
+        "days_supply": 10,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Bacterial Infection",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0014",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-015",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-01-04",
+    "clinical_note": "SOAP: Epigastric burning pain and acid reflux. Oral PPI initiated for gastroprotection.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-14",
+        "days_supply": 2,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Esomeprazole 40mg Cap",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-14",
+        "days_supply": 7,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "GERD / GI Prophylaxis",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0015",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-016",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-01-05",
+    "clinical_note": "SOAP: Post-infusion nausea and two episodes of emesis. Oral antiemetic started.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Zofran 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-01-15",
+        "days_supply": 2,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Setron 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-01-15",
+        "days_supply": 7,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Nausea / Vomiting",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0016",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-017",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-02-01",
+    "clinical_note": "SOAP: Known essential hypertension for 6 years, BP 136/82 mmHg. Maintain home antihypertensive.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Cozaar 50mg Tab",
+        "dose": "50 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-27",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Losartan 50mg Tab",
+        "dose": "50 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-28",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0017",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-018",
+    "category": "ER_TO_WARD_DUPLICATE",
+    "trial_day1": "2026-01-23",
+    "clinical_note": "SOAP: Pruritic maculopapular rash over trunk post-treatment. Oral antihistamine started.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Zyrtec 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-02",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Cetirizine 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-02",
+        "days_supply": 10,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Allergic Reaction / Skin Rash",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0018",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-019",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-02-10",
+    "clinical_note": "OPD SOAP: 既往高血壓病史穩定（BP 128/78 mmHg），因近期出國行程回門診續領慢箋。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-27",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-20",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 4,
+      "expected_carryover_end_date": "2026-03-23",
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0019",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-020",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-03-03",
+    "clinical_note": "OPD SOAP: History of T2DM (HbA1c 6.7%), stable. Routine chronic refill requested prior to holiday.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-17",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Metformin 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-03-12",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 5,
+      "expected_carryover_end_date": "2026-04-13",
+      "expected_indication": "Type 2 Diabetes Mellitus",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0020",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-021",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-02-27",
+    "clinical_note": "OPD SOAP: 既往高血脂病史（LDL 105 mg/dL），配合抽血回診續領降血脂慢箋。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-13",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Atorvastatin 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-07",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 6,
+      "expected_carryover_end_date": "2026-04-09",
+      "expected_indication": "Hyperlipidemia",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0021",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-022",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-02-03",
+    "clinical_note": "OPD SOAP: 既往高血壓與心搏過速病史，血壓與心跳控制平穩，門診續領常規處方。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Concor 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-20",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Bisoprolol 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-07",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 10,
+      "expected_carryover_end_date": "2026-03-16",
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0022",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-023",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-02-17",
+    "clinical_note": "OPD SOAP: 慢性失眠既往史，夜間睡眠尚可，回身心科門診續領助眠慢箋。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Stilnox 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "HS",
+        "route": "PO",
+        "start_date": "2026-02-03",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Zolpidem 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "HS",
+        "route": "PO",
+        "start_date": "2026-02-24",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 7,
+      "expected_carryover_end_date": "2026-03-30",
+      "expected_indication": "Insomnia / Anxiety",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0023",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-024",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-03-05",
+    "clinical_note": "OPD SOAP: Chronic GERD history, asymptomatic on daily PPI; routine clinic refill.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-19",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-13",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 6,
+      "expected_carryover_end_date": "2026-04-15",
+      "expected_indication": "GERD / GI Prophylaxis",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0024",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-025",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-03-08",
+    "clinical_note": "OPD SOAP: 既往高血壓病史穩定（BP 128/78 mmHg），因近期出國行程回門診續領慢箋。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-22",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-14",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 8,
+      "expected_carryover_end_date": "2026-04-18",
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0025",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-026",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-01-27",
+    "clinical_note": "OPD SOAP: History of T2DM (HbA1c 6.7%), stable. Routine chronic refill requested prior to holiday.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-01-13",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Metformin 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-04",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 6,
+      "expected_carryover_end_date": "2026-03-09",
+      "expected_indication": "Type 2 Diabetes Mellitus",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0026",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-027",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-01-26",
+    "clinical_note": "OPD SOAP: 既往高血脂病史（LDL 105 mg/dL），配合抽血回診續領降血脂慢箋。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-12",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Atorvastatin 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-01",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 8,
+      "expected_carryover_end_date": "2026-03-08",
+      "expected_indication": "Hyperlipidemia",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0027",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-028",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-02-18",
+    "clinical_note": "OPD SOAP: 既往高血壓與心搏過速病史，血壓與心跳控制平穩，門診續領常規處方。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Concor 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-04",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Bisoprolol 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-25",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 7,
+      "expected_carryover_end_date": "2026-03-31",
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0028",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-029",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-01-28",
+    "clinical_note": "OPD SOAP: 慢性失眠既往史，夜間睡眠尚可，回身心科門診續領助眠慢箋。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Stilnox 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "HS",
+        "route": "PO",
+        "start_date": "2026-01-14",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Zolpidem 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "HS",
+        "route": "PO",
+        "start_date": "2026-02-05",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 6,
+      "expected_carryover_end_date": "2026-03-10",
+      "expected_indication": "Insomnia / Anxiety",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0029",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-030",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-03-01",
+    "clinical_note": "OPD SOAP: Chronic GERD history, asymptomatic on daily PPI; routine clinic refill.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-15",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-07",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 8,
+      "expected_carryover_end_date": "2026-04-11",
+      "expected_indication": "GERD / GI Prophylaxis",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0030",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-031",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-02-06",
+    "clinical_note": "OPD SOAP: 既往高血壓病史穩定（BP 128/78 mmHg），因近期出國行程回門診續領慢箋。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-23",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-10",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 10,
+      "expected_carryover_end_date": "2026-03-19",
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0031",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-032",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-02-18",
+    "clinical_note": "OPD SOAP: History of T2DM (HbA1c 6.7%), stable. Routine chronic refill requested prior to holiday.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-04",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Metformin 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-22",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 10,
+      "expected_carryover_end_date": "2026-03-31",
+      "expected_indication": "Type 2 Diabetes Mellitus",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0032",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-033",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-02-02",
+    "clinical_note": "OPD SOAP: 既往高血脂病史（LDL 105 mg/dL），配合抽血回診續領降血脂慢箋。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-19",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Atorvastatin 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-09",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 7,
+      "expected_carryover_end_date": "2026-03-15",
+      "expected_indication": "Hyperlipidemia",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0033",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-034",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-02-01",
+    "clinical_note": "OPD SOAP: 既往高血壓與心搏過速病史，血壓與心跳控制平穩，門診續領常規處方。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Concor 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-18",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Bisoprolol 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-09",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 6,
+      "expected_carryover_end_date": "2026-03-14",
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0034",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-035",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-02-28",
+    "clinical_note": "OPD SOAP: 慢性失眠既往史，夜間睡眠尚可，回身心科門診續領助眠慢箋。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Stilnox 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "HS",
+        "route": "PO",
+        "start_date": "2026-02-14",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Zolpidem 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "HS",
+        "route": "PO",
+        "start_date": "2026-03-07",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 7,
+      "expected_carryover_end_date": "2026-04-10",
+      "expected_indication": "Insomnia / Anxiety",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0035",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-036",
+    "category": "EARLY_REFILL_LEFTOVER",
+    "trial_day1": "2026-03-02",
+    "clinical_note": "OPD SOAP: Chronic GERD history, asymptomatic on daily PPI; routine clinic refill.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-16",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-07",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER"
+      ],
+      "expected_leftover_days": 9,
+      "expected_carryover_end_date": "2026-04-12",
+      "expected_indication": "GERD / GI Prophylaxis",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0036",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-037",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-02-21",
+    "clinical_note": "OPD SOAP: 既往高血壓病史，今日門診血壓偏高 166/94 mmHg，評估後調整血壓控制處方。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-16",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-04",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0037",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-038",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-02-07",
+    "clinical_note": "OPD SOAP: Known T2DM with suboptimal glycemic control (HbA1c 7.9%); adjust oral hypoglycemic regimen.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-02",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-15",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Type 2 Diabetes Mellitus",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0038",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-039",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-01-23",
+    "clinical_note": "OPD SOAP: 既往高血脂病史，抽血追蹤 LDL-C 148 mg/dL 未達標，調整降血脂治療。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Lipitor 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-18",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-05",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hyperlipidemia",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0039",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-040",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-02-05",
+    "clinical_note": "OPD SOAP: 皮膚紅疹發炎明顯消退，依病況漸進調整口服類固醇療程。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Prednisolone 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-10",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Prednisolone 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-21",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Allergic Reaction / Skin Rash",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0040",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-041",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-01-18",
+    "clinical_note": "OPD SOAP: 既往高血壓病史，今日門診血壓偏高 166/94 mmHg，評估後調整血壓控制處方。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-13",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-24",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0041",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-042",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-01-24",
+    "clinical_note": "OPD SOAP: Known T2DM with suboptimal glycemic control (HbA1c 7.9%); adjust oral hypoglycemic regimen.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-19",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-01-31",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Type 2 Diabetes Mellitus",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0042",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-043",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-02-27",
+    "clinical_note": "OPD SOAP: 既往高血脂病史，抽血追蹤 LDL-C 148 mg/dL 未達標，調整降血脂治療。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Lipitor 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-22",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-10",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hyperlipidemia",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0043",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-044",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-02-12",
+    "clinical_note": "OPD SOAP: 皮膚紅疹發炎明顯消退，依病況漸進調整口服類固醇療程。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Prednisolone 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-17",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Prednisolone 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-28",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Allergic Reaction / Skin Rash",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0044",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-045",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-02-08",
+    "clinical_note": "OPD SOAP: 既往高血壓病史，今日門診血壓偏高 166/94 mmHg，評估後調整血壓控制處方。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-03",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-19",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0045",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-046",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-02-22",
+    "clinical_note": "OPD SOAP: Known T2DM with suboptimal glycemic control (HbA1c 7.9%); adjust oral hypoglycemic regimen.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-17",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-03-06",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Type 2 Diabetes Mellitus",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0046",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-047",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-02-17",
+    "clinical_note": "OPD SOAP: 既往高血脂病史，抽血追蹤 LDL-C 148 mg/dL 未達標，調整降血脂治療。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Lipitor 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-12",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-26",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hyperlipidemia",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0047",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-048",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-02-09",
+    "clinical_note": "OPD SOAP: 皮膚紅疹發炎明顯消退，依病況漸進調整口服類固醇療程。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Prednisolone 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-14",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Prednisolone 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-24",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Allergic Reaction / Skin Rash",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0048",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-049",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-02-27",
+    "clinical_note": "OPD SOAP: 既往高血壓病史，今日門診血壓偏高 166/94 mmHg，評估後調整血壓控制處方。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-22",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-05",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0049",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-050",
+    "category": "DOSE_TITRATION",
+    "trial_day1": "2026-02-27",
+    "clinical_note": "OPD SOAP: Known T2DM with suboptimal glycemic control (HbA1c 7.9%); adjust oral hypoglycemic regimen.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-22",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-03-12",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "DOSE_TITRATION"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Type 2 Diabetes Mellitus",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0050",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-051",
+    "category": "PRN_STAT_CONTEXTUAL",
+    "trial_day1": "2026-01-20",
+    "clinical_note": "SOAP: Acute severe lower back pain (VAS 7/10); IV analgesic administered for acute relief, oral NSAID for follow-up.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Keto 30mg/mL Inj",
+        "dose": "30 mg",
+        "frequency": "STAT",
+        "route": "IV",
+        "start_date": "2026-01-27",
+        "days_supply": 1,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Ketorolac 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "TID",
+        "route": "PO",
+        "start_date": "2026-01-27",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "PRN_STAT_CONTEXTUAL"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Acute Pain / Analgesia",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0051",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-052",
+    "category": "PRN_STAT_CONTEXTUAL",
+    "trial_day1": "2026-02-13",
+    "clinical_note": "SOAP: Post-procedure low-grade fever 38.2°C; antipyretic regimen with PRN rescue for BT > 38.3°C.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Panadol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "TID",
+        "route": "PO",
+        "start_date": "2026-02-20",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Scanol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "Q6H PRN",
+        "route": "PO",
+        "start_date": "2026-02-20",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "PRN_STAT_CONTEXTUAL"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Fever / Pyrexia",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0052",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-053",
+    "category": "PRN_STAT_CONTEXTUAL",
+    "trial_day1": "2026-01-24",
+    "clinical_note": "SOAP: Hospital-related insomnia and pre-imaging anxiety; bedtime and as-needed anxiolytic ordered.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Ativan 0.5mg Tab",
+        "dose": "0.5 mg",
+        "frequency": "HS",
+        "route": "PO",
+        "start_date": "2026-01-31",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Lorazepam 0.5mg Tab",
+        "dose": "0.5 mg",
+        "frequency": "PRN",
+        "route": "PO",
+        "start_date": "2026-01-31",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "PRN_STAT_CONTEXTUAL"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Insomnia / Anxiety",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0053",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-054",
+    "category": "PRN_STAT_CONTEXTUAL",
+    "trial_day1": "2026-01-10",
+    "clinical_note": "SOAP: Cycle 1 pre-medication antiemetic prior to study drug infusion; PRN oral rescue provided.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Zofran 8mg Inj",
+        "dose": "8 mg",
+        "frequency": "STAT",
+        "route": "IV",
+        "start_date": "2026-01-17",
+        "days_supply": 1,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Ondansetron 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID PRN",
+        "route": "PO",
+        "start_date": "2026-01-17",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "PRN_STAT_CONTEXTUAL"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Nausea / Vomiting",
+      "expected_linkage": "PROPHYLAXIS",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0054",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-055",
+    "category": "PRN_STAT_CONTEXTUAL",
+    "trial_day1": "2026-01-21",
+    "clinical_note": "SOAP: Acute severe lower back pain (VAS 7/10); IV analgesic administered for acute relief, oral NSAID for follow-up.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Keto 30mg/mL Inj",
+        "dose": "30 mg",
+        "frequency": "STAT",
+        "route": "IV",
+        "start_date": "2026-01-28",
+        "days_supply": 1,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Ketorolac 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "TID",
+        "route": "PO",
+        "start_date": "2026-01-28",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "PRN_STAT_CONTEXTUAL"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Acute Pain / Analgesia",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0055",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-056",
+    "category": "PRN_STAT_CONTEXTUAL",
+    "trial_day1": "2026-01-30",
+    "clinical_note": "SOAP: Post-procedure low-grade fever 38.2°C; antipyretic regimen with PRN rescue for BT > 38.3°C.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Panadol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "TID",
+        "route": "PO",
+        "start_date": "2026-02-06",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Scanol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "Q6H PRN",
+        "route": "PO",
+        "start_date": "2026-02-06",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "PRN_STAT_CONTEXTUAL"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Fever / Pyrexia",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0056",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-057",
+    "category": "PRN_STAT_CONTEXTUAL",
+    "trial_day1": "2026-01-13",
+    "clinical_note": "SOAP: Hospital-related insomnia and pre-imaging anxiety; bedtime and as-needed anxiolytic ordered.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Ativan 0.5mg Tab",
+        "dose": "0.5 mg",
+        "frequency": "HS",
+        "route": "PO",
+        "start_date": "2026-01-20",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Lorazepam 0.5mg Tab",
+        "dose": "0.5 mg",
+        "frequency": "PRN",
+        "route": "PO",
+        "start_date": "2026-01-20",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "PRN_STAT_CONTEXTUAL"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Insomnia / Anxiety",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0057",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-058",
+    "category": "PRN_STAT_CONTEXTUAL",
+    "trial_day1": "2026-02-01",
+    "clinical_note": "SOAP: Cycle 1 pre-medication antiemetic prior to study drug infusion; PRN oral rescue provided.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Zofran 8mg Inj",
+        "dose": "8 mg",
+        "frequency": "STAT",
+        "route": "IV",
+        "start_date": "2026-02-08",
+        "days_supply": 1,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Ondansetron 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID PRN",
+        "route": "PO",
+        "start_date": "2026-02-08",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "PRN_STAT_CONTEXTUAL"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Nausea / Vomiting",
+      "expected_linkage": "PROPHYLAXIS",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0058",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-059",
+    "category": "PRN_STAT_CONTEXTUAL",
+    "trial_day1": "2026-01-03",
+    "clinical_note": "SOAP: Acute severe lower back pain (VAS 7/10); IV analgesic administered for acute relief, oral NSAID for follow-up.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Keto 30mg/mL Inj",
+        "dose": "30 mg",
+        "frequency": "STAT",
+        "route": "IV",
+        "start_date": "2026-01-10",
+        "days_supply": 1,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Ketorolac 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "TID",
+        "route": "PO",
+        "start_date": "2026-01-10",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "PRN_STAT_CONTEXTUAL"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Acute Pain / Analgesia",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0059",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-060",
+    "category": "PRN_STAT_CONTEXTUAL",
+    "trial_day1": "2026-01-19",
+    "clinical_note": "SOAP: Post-procedure low-grade fever 38.2°C; antipyretic regimen with PRN rescue for BT > 38.3°C.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Panadol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "TID",
+        "route": "PO",
+        "start_date": "2026-01-26",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Scanol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "Q6H PRN",
+        "route": "PO",
+        "start_date": "2026-01-26",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "PRN_STAT_CONTEXTUAL"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Fever / Pyrexia",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0060",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-061",
+    "category": "PRN_STAT_CONTEXTUAL",
+    "trial_day1": "2026-02-04",
+    "clinical_note": "SOAP: Hospital-related insomnia and pre-imaging anxiety; bedtime and as-needed anxiolytic ordered.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Ativan 0.5mg Tab",
+        "dose": "0.5 mg",
+        "frequency": "HS",
+        "route": "PO",
+        "start_date": "2026-02-11",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Lorazepam 0.5mg Tab",
+        "dose": "0.5 mg",
+        "frequency": "PRN",
+        "route": "PO",
+        "start_date": "2026-02-11",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "PRN_STAT_CONTEXTUAL"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Insomnia / Anxiety",
+      "expected_linkage": "AE",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0061",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-062",
+    "category": "PRN_STAT_CONTEXTUAL",
+    "trial_day1": "2026-01-14",
+    "clinical_note": "SOAP: Cycle 1 pre-medication antiemetic prior to study drug infusion; PRN oral rescue provided.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Zofran 8mg Inj",
+        "dose": "8 mg",
+        "frequency": "STAT",
+        "route": "IV",
+        "start_date": "2026-01-21",
+        "days_supply": 1,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Ondansetron 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID PRN",
+        "route": "PO",
+        "start_date": "2026-01-21",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "PRN_STAT_CONTEXTUAL"
+      ],
+      "expected_leftover_days": 0,
+      "expected_indication": "Nausea / Vomiting",
+      "expected_linkage": "PROPHYLAXIS",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0062",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-063",
+    "category": "COMPOUND_MULTI_ANOMALY",
+    "trial_day1": "2026-02-05",
+    "clinical_note": "OPD SOAP: 既往高血壓病史穩定（BP 128/78 mmHg），因近期出國行程回門診續領慢箋。 SOAP: Fever 38.6°C with chills and malaise. Antipyretic initiated; admitted for febrile observation.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-26",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-19",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Panadol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QID",
+        "route": "PO",
+        "start_date": "2026-02-10",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O4",
+        "drug_name_raw": "Scanol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QID",
+        "route": "PO",
+        "start_date": "2026-02-11",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER",
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 4,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0063",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-064",
+    "category": "COMPOUND_MULTI_ANOMALY",
+    "trial_day1": "2026-02-16",
+    "clinical_note": "OPD SOAP: History of T2DM (HbA1c 6.7%), stable. Routine chronic refill requested prior to holiday. SOAP: Dysuria, fever 38.4°C, U/A pyuria (>100 WBC/HPF). Acute UTI; empiric oral antibiotic initiated.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-06",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Metformin 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-25",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Augmentin 1g Tab",
+        "dose": "1000 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-21",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O4",
+        "drug_name_raw": "Curam 1000mg F.C. Tab",
+        "dose": "1000 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-22",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER",
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 9,
+      "expected_indication": "Type 2 Diabetes Mellitus",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0064",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-065",
+    "category": "COMPOUND_MULTI_ANOMALY",
+    "trial_day1": "2026-01-29",
+    "clinical_note": "OPD SOAP: 既往高血脂病史（LDL 105 mg/dL），配合抽血回診續領降血脂慢箋。 SOAP: Epigastric burning pain and acid reflux. Oral PPI initiated for gastroprotection.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-19",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Atorvastatin 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-07",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-03",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O4",
+        "drug_name_raw": "Esomeprazole 40mg Cap",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-04",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER",
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 9,
+      "expected_indication": "Hyperlipidemia",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0065",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-066",
+    "category": "COMPOUND_MULTI_ANOMALY",
+    "trial_day1": "2026-02-05",
+    "clinical_note": "OPD SOAP: 既往高血壓與心搏過速病史，血壓與心跳控制平穩，門診續領常規處方。 SOAP: Post-infusion nausea and two episodes of emesis. Oral antiemetic started.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Concor 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-26",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Bisoprolol 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-15",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Zofran 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-10",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O4",
+        "drug_name_raw": "Setron 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-11",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER",
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 8,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0066",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-067",
+    "category": "COMPOUND_MULTI_ANOMALY",
+    "trial_day1": "2026-01-26",
+    "clinical_note": "OPD SOAP: 慢性失眠既往史，夜間睡眠尚可，回身心科門診續領助眠慢箋。 SOAP: Known essential hypertension for 6 years, BP 136/82 mmHg. Maintain home antihypertensive.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Stilnox 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "HS",
+        "route": "PO",
+        "start_date": "2026-01-16",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Zolpidem 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "HS",
+        "route": "PO",
+        "start_date": "2026-02-08",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Cozaar 50mg Tab",
+        "dose": "50 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-31",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O4",
+        "drug_name_raw": "Losartan 50mg Tab",
+        "dose": "50 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-01",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER",
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 5,
+      "expected_indication": "Insomnia / Anxiety",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0067",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-068",
+    "category": "COMPOUND_MULTI_ANOMALY",
+    "trial_day1": "2026-01-31",
+    "clinical_note": "OPD SOAP: Chronic GERD history, asymptomatic on daily PPI; routine clinic refill. SOAP: Pruritic maculopapular rash over trunk post-treatment. Oral antihistamine started.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-21",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-13",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Zyrtec 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-05",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O4",
+        "drug_name_raw": "Cetirizine 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-06",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER",
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 5,
+      "expected_indication": "GERD / GI Prophylaxis",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0068",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-069",
+    "category": "COMPOUND_MULTI_ANOMALY",
+    "trial_day1": "2026-02-06",
+    "clinical_note": "OPD SOAP: 既往高血壓病史穩定（BP 128/78 mmHg），因近期出國行程回門診續領慢箋。 SOAP: Fever 38.6°C with chills and malaise. Antipyretic initiated; admitted for febrile observation.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-27",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-16",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Panadol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QID",
+        "route": "PO",
+        "start_date": "2026-02-11",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O4",
+        "drug_name_raw": "Scanol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QID",
+        "route": "PO",
+        "start_date": "2026-02-12",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER",
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 8,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0069",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-070",
+    "category": "COMPOUND_MULTI_ANOMALY",
+    "trial_day1": "2026-02-18",
+    "clinical_note": "OPD SOAP: History of T2DM (HbA1c 6.7%), stable. Routine chronic refill requested prior to holiday. SOAP: Dysuria, fever 38.4°C, U/A pyuria (>100 WBC/HPF). Acute UTI; empiric oral antibiotic initiated.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-08",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Metformin 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-03-04",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Augmentin 1g Tab",
+        "dose": "1000 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-23",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O4",
+        "drug_name_raw": "Curam 1000mg F.C. Tab",
+        "dose": "1000 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-24",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER",
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 4,
+      "expected_indication": "Type 2 Diabetes Mellitus",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0070",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-071",
+    "category": "COMPOUND_MULTI_ANOMALY",
+    "trial_day1": "2026-02-08",
+    "clinical_note": "OPD SOAP: 既往高血脂病史（LDL 105 mg/dL），配合抽血回診續領降血脂慢箋。 SOAP: Epigastric burning pain and acid reflux. Oral PPI initiated for gastroprotection.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-29",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Atorvastatin 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-20",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Nexium 40mg Tab",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-13",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O4",
+        "drug_name_raw": "Esomeprazole 40mg Cap",
+        "dose": "40 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-14",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER",
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 6,
+      "expected_indication": "Hyperlipidemia",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0071",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-072",
+    "category": "COMPOUND_MULTI_ANOMALY",
+    "trial_day1": "2026-02-04",
+    "clinical_note": "OPD SOAP: 既往高血壓與心搏過速病史，血壓與心跳控制平穩，門診續領常規處方。 SOAP: Post-infusion nausea and two episodes of emesis. Oral antiemetic started.",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Concor 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-25",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Bisoprolol 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-18",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Zofran 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-09",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "O4",
+        "drug_name_raw": "Setron 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-10",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Ward 8B"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [
+        "EARLY_REFILL_LEFTOVER",
+        "ER_TO_WARD_DUPLICATE"
+      ],
+      "expected_leftover_days": 4,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": true
+    },
+    "subject_id": "SYN-SUBJ-0072",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-073",
+    "category": "CLEAN_CONTROL",
+    "trial_day1": "2026-01-22",
+    "clinical_note": "既往高血壓控制穩定，準時於 28 天用完後回診續領 Norvasc 5mg QD，無重疊或餘藥異常。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-17",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-14",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-17",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0073",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-074",
+    "category": "CLEAN_CONTROL",
+    "trial_day1": "2026-02-07",
+    "clinical_note": "既往高血壓控制穩定，準時於 28 天用完後回診續領 Norvasc 5mg QD，無重疊或餘藥異常。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-02",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-02",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-02",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0074",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-075",
+    "category": "CLEAN_CONTROL",
+    "trial_day1": "2026-02-03",
+    "clinical_note": "既往高血壓控制穩定，準時於 28 天用完後回診續領 Norvasc 5mg QD，無重疊或餘藥異常。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-29",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-26",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-29",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0075",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-076",
+    "category": "CLEAN_CONTROL",
+    "trial_day1": "2026-01-30",
+    "clinical_note": "既往高血壓控制穩定，準時於 28 天用完後回診續領 Norvasc 5mg QD，無重疊或餘藥異常。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-25",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-22",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-25",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0076",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-077",
+    "category": "CLEAN_CONTROL",
+    "trial_day1": "2026-01-18",
+    "clinical_note": "既往高血壓控制穩定，準時於 28 天用完後回診續領 Norvasc 5mg QD，無重疊或餘藥異常。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-13",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-10",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-13",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0077",
+    "split": "test"
+  },
+  {
+    "case_id": "SYN-078",
+    "category": "CLEAN_CONTROL",
+    "trial_day1": "2026-01-30",
+    "clinical_note": "既往高血壓控制穩定，準時於 28 天用完後回診續領 Norvasc 5mg QD，無重疊或餘藥異常。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-25",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-22",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-25",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0078",
+    "split": "dev"
+  },
+  {
+    "case_id": "SYN-079",
+    "category": "CLEAN_CONTROL",
+    "trial_day1": "2026-02-20",
+    "clinical_note": "既往高血壓控制穩定，準時於 28 天用完後回診續領 Norvasc 5mg QD，無重疊或餘藥異常。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-15",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-15",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-15",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0079",
+    "split": "val"
+  },
+  {
+    "case_id": "SYN-080",
+    "category": "CLEAN_CONTROL",
+    "trial_day1": "2026-01-20",
+    "clinical_note": "既往高血壓控制穩定，準時於 28 天用完後回診續領 Norvasc 5mg QD，無重疊或餘藥異常。",
+    "orders": [
+      {
+        "order_id": "O1",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-15",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O2",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-12",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "O3",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-01-15",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      }
+    ],
+    "ground_truth": {
+      "expected_anomaly_types": [],
+      "expected_leftover_days": 0,
+      "expected_indication": "Hypertension",
+      "expected_linkage": "MH",
+      "cross_brand": false
+    },
+    "subject_id": "SYN-SUBJ-0080",
+    "split": "dev"
+  }
+]

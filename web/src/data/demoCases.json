@@ -1,0 +1,331 @@
+[
+  {
+    "id": "demo-transfer-dup",
+    "title_zh": "案例 1：轉床重複開藥（急診／病房轉床）",
+    "title_en": "Case 1: Transitions-of-Care & Bed-Transfer Duplicate Orders",
+    "subtitle_zh": "同院區急診開藥後收治內科病房，隔日轉床至腫瘤病房時重複開立同院內品項（未停用前醫囑）",
+    "subtitle_en": "Same-formulary medication re-ordered across ER admission and internal-medicine-to-oncology bed transfer without discontinuing prior order",
+    "patient_code": "SUBJ-TW-0104",
+    "trial_protocol": "ONCO-PHASE3-2026 (Day 1 = 2026-03-01)",
+    "trial_day1": "2026-03-01",
+    "clinical_note": "[2026-03-14 21:30 ER Note] 62yo male (Cycle 1 Day 14) presented to ER with fever 38.6°C and dysuria, diagnosed with acute urinary tract infection (AE Grade 2). 急診先開立 Panadol 500mg QID（3天）與 Augmentin 1g BID（3天）控制發燒與感染，當晚收入內科觀察病房。\n[2026-03-15 10:00 Oncology Ward 8B Transfer Note] 因病情追蹤由內科病房轉床至 8B 腫瘤專責病房，轉床醫囑重整時未將前單位醫囑停用，病房端重新開立同品項 Panadol 500mg QID（5天）及 Augmentin 1g BID（7天），實際給藥以 8B 病房護理給藥紀錄（MAR）為準。\n[2026-03-15 11:00 Baseline Check] 既往高血壓病史 6 年（MH），持續服用門診 Norvasc 5mg QD。",
+    "orders": [
+      {
+        "order_id": "ORD-101",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-20",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "ORD-102",
+        "drug_name_raw": "Panadol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QID",
+        "route": "PO",
+        "start_date": "2026-03-14",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "ORD-103",
+        "drug_name_raw": "Panadol 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QID",
+        "route": "PO",
+        "start_date": "2026-03-15",
+        "days_supply": 5,
+        "care_setting": "WARD",
+        "prescriber_dept": "Oncology Ward 8B"
+      },
+      {
+        "order_id": "ORD-104",
+        "drug_name_raw": "Augmentin 1g Tab",
+        "dose": "1000 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-03-14",
+        "days_supply": 3,
+        "care_setting": "WARD",
+        "prescriber_dept": "General Med Ward 5A"
+      },
+      {
+        "order_id": "ORD-105",
+        "drug_name_raw": "Augmentin 1g Tab",
+        "dose": "1000 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-03-15",
+        "days_supply": 7,
+        "care_setting": "WARD",
+        "prescriber_dept": "Oncology Ward 8B"
+      }
+    ]
+  },
+  {
+    "id": "demo-early-refill",
+    "title_zh": "案例 2：提早回診與重疊藥量順延",
+    "title_en": "Case 2: Early Refill & Days' Supply Carry-over",
+    "subtitle_zh": "慢性病處方尚未服完提前 7 天回診領藥，計算重疊日數、MPR 與順延後之連續用藥結束日",
+    "subtitle_en": "Patient returned 7 days early for chronic refills; calculates overlapping days' supply, MPR, and adjusted drug supply end date",
+    "patient_code": "SUBJ-TW-0219",
+    "trial_protocol": "CARDIO-OUTCOME-2026 (Day 1 = 2026-02-15)",
+    "trial_day1": "2026-02-15",
+    "clinical_note": "[2026-02-01 Cardiology OPD] 既往高血壓與第二型糖尿病史（MH）超過 8 年，血壓 126/78 mmHg、HbA1c 6.7%。續開 Norvasc 5mg QD 28 天與 Glucophage 500mg BID 28 天。\n[2026-02-22 OPD Progress Note] 病人因下週即將出國探親兩週，提前 7 天回診續領慢性病連續處方箋。確認無漏服，家中 Norvasc 與 Glucophage 各尚餘約 7 天藥量，今日開立新一輪 28 天藥品並囑依序接續服用。\n[2026-03-02 Trial Visit] 試驗用藥期間偶發輕微胃酸逆流（AE Grade 1），加開 Gaster 20mg BID 14 天。",
+    "orders": [
+      {
+        "order_id": "ORD-201",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-01",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "ORD-202",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-22",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "ORD-203",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-01",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Endocrinology OPD"
+      },
+      {
+        "order_id": "ORD-204",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-02-22",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Endocrinology OPD"
+      },
+      {
+        "order_id": "ORD-205",
+        "drug_name_raw": "Gaster 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-03-02",
+        "days_supply": 14,
+        "care_setting": "OPD",
+        "prescriber_dept": "Trial Clinic"
+      }
+    ]
+  },
+  {
+    "id": "demo-dose-titration",
+    "title_zh": "案例 3：劑量調整分段（非重複開藥）",
+    "title_en": "Case 3: Dose Titration Auto-Split",
+    "subtitle_zh": "血壓升高將 Norvasc 5mg 調升為 10mg、血糖偏高將 Glucophage QD 改為 BID，自動截斷舊結束日",
+    "subtitle_en": "Mid-supply dose escalation of Norvasc & Glucophage; truncates prior CMENDTC and opens a new EDC row",
+    "patient_code": "SUBJ-TW-0308",
+    "trial_protocol": "METAB-TRIAL-2026 (Day 1 = 2026-03-01)",
+    "trial_day1": "2026-03-01",
+    "clinical_note": "[2026-02-25 Baseline OPD] 既往高血壓與第二型糖尿病史（MH），原處方為 Norvasc 5mg QD 及 Glucophage 500mg QD，各開立 28 天。\n[2026-03-11 Week 2 Trial Visit] 今日門診量測血壓偏高至 166/96 mmHg，空腹血糖升至 174 mg/dL。醫師評估原劑量控制不足，自 2026-03-11 起停用舊劑量並將 Norvasc 調升為 10mg QD、Glucophage 調整為 500mg BID。",
+    "orders": [
+      {
+        "order_id": "ORD-301",
+        "drug_name_raw": "Norvasc 5mg Tab",
+        "dose": "5 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-25",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "ORD-302",
+        "drug_name_raw": "Norvasc 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-11",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "ORD-303",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-25",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Endocrinology OPD"
+      },
+      {
+        "order_id": "ORD-304",
+        "drug_name_raw": "Glucophage 500mg Tab",
+        "dose": "500 mg",
+        "frequency": "BID",
+        "route": "PO",
+        "start_date": "2026-03-11",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Endocrinology OPD"
+      }
+    ]
+  },
+  {
+    "id": "demo-prn-stat",
+    "title_zh": "案例 4：STAT 單次急用與 PRN 備用藥例外",
+    "title_en": "Case 4: STAT Rescue & PRN Exception",
+    "subtitle_zh": "區分輸注前預防止吐、急診單次 STAT 止痛針與口服常規止痛藥，避免誤計入慢箋餘藥",
+    "subtitle_en": "Distinguishes pre-medication, single-dose STAT IV rescue, and PRN orders from chronic stockpiling",
+    "patient_code": "SUBJ-TW-0412",
+    "trial_protocol": "IMMUNO-2026 (Day 1 = 2026-03-10)",
+    "trial_day1": "2026-03-10",
+    "clinical_note": "[2026-03-10 08:30 Infusion Pre-med] Cycle 1 Day 1 試驗藥物輸注前 30 分鐘常規預防性給藥（Pre-medication）：靜脈注射 Zofran 8mg IV STAT 預防噁心嘔吐，並開立口服 Zofran 8mg BID PRN 備用。\n[2026-03-12 20:00 ER Note] 病人於家中搬重物導致急性下背痛（VAS 7/10，AE Grade 2）至急診就醫，給予單次靜脈注射 Keto 30mg IV STAT 止痛，疼痛緩解後開立口服 Ketorolac 10mg TID 三天份返家休養。",
+    "orders": [
+      {
+        "order_id": "ORD-401",
+        "drug_name_raw": "Zofran 8mg Inj",
+        "dose": "8 mg",
+        "frequency": "STAT",
+        "route": "IV",
+        "start_date": "2026-03-10",
+        "days_supply": 1,
+        "care_setting": "OPD",
+        "prescriber_dept": "Infusion Center"
+      },
+      {
+        "order_id": "ORD-402",
+        "drug_name_raw": "Zofran 8mg Tab",
+        "dose": "8 mg",
+        "frequency": "BID PRN",
+        "route": "PO",
+        "start_date": "2026-03-10",
+        "days_supply": 5,
+        "care_setting": "OPD",
+        "prescriber_dept": "Infusion Center"
+      },
+      {
+        "order_id": "ORD-403",
+        "drug_name_raw": "Keto 30mg/mL Inj",
+        "dose": "30 mg",
+        "frequency": "STAT",
+        "route": "IV",
+        "start_date": "2026-03-12",
+        "days_supply": 1,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "ORD-404",
+        "drug_name_raw": "Ketorolac 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "TID",
+        "route": "PO",
+        "start_date": "2026-03-12",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      }
+    ]
+  },
+  {
+    "id": "demo-compound-ae",
+    "title_zh": "案例 5：複合情境（外院處方銜接 ＋ 輸注預防 ＋ 轉床重複）",
+    "title_en": "Case 5: Compound Case (Outside Clinic + Pre-med + Transfer Duplicate)",
+    "subtitle_zh": "整合外院診所與院內同成分提前領藥、輸注前預防給藥，以及新發 AE 急診轉病房重複開藥",
+    "subtitle_en": "Combines outside-clinic vs. hospital early refill, infusion pre-medication, and post-infusion AE transfer duplicate",
+    "patient_code": "SUBJ-TW-0527",
+    "trial_protocol": "BIO-TARGET-2026 (Day 1 = 2026-03-05)",
+    "trial_day1": "2026-03-05",
+    "clinical_note": "[2026-02-15 Outside Clinic Record] 既往高血脂病史（MH），於社區診所領取立普妥 Lipitor 20mg QD 28 天。\n[2026-03-05 Day 1 Infusion] 試驗用藥輸注前預防過敏反應（Pre-medication）：給予 Benadryl 25mg IV STAT 與 Decadron 4mg IV STAT。\n[2026-03-09 OPD Early Refill] 病人回試驗醫院抽血追蹤時順便提前 6 天續領本院同成分 Atorvastatin 20mg 28 天（尚餘 6 天藥量）。\n[2026-03-16 ER -> Ward Note] 輸注後第 11 天出現全身性紅疹搔癢（AE Grade 2），至急診先開立 Zyrtec 10mg QD 3 天，隔日因皮疹擴大收入皮膚科病房，病房未停用前醫囑又重複開立 Zyrtec 10mg QD 7 天。",
+    "orders": [
+      {
+        "order_id": "ORD-501",
+        "drug_name_raw": "Lipitor 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-02-15",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Outside Clinic"
+      },
+      {
+        "order_id": "ORD-502",
+        "drug_name_raw": "Atorvastatin 20mg Tab",
+        "dose": "20 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-09",
+        "days_supply": 28,
+        "care_setting": "OPD",
+        "prescriber_dept": "Cardiology OPD"
+      },
+      {
+        "order_id": "ORD-503",
+        "drug_name_raw": "Benadryl 25mg Inj",
+        "dose": "25 mg",
+        "frequency": "STAT",
+        "route": "IV",
+        "start_date": "2026-03-05",
+        "days_supply": 1,
+        "care_setting": "OPD",
+        "prescriber_dept": "Infusion Center"
+      },
+      {
+        "order_id": "ORD-504",
+        "drug_name_raw": "Decadron 4mg Inj",
+        "dose": "4 mg",
+        "frequency": "STAT",
+        "route": "IV",
+        "start_date": "2026-03-05",
+        "days_supply": 1,
+        "care_setting": "OPD",
+        "prescriber_dept": "Infusion Center"
+      },
+      {
+        "order_id": "ORD-505",
+        "drug_name_raw": "Zyrtec 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-16",
+        "days_supply": 3,
+        "care_setting": "ER",
+        "prescriber_dept": "Emergency"
+      },
+      {
+        "order_id": "ORD-506",
+        "drug_name_raw": "Zyrtec 10mg Tab",
+        "dose": "10 mg",
+        "frequency": "QD",
+        "route": "PO",
+        "start_date": "2026-03-17",
+        "days_supply": 7,
+        "care_setting": "WARD",
+        "prescriber_dept": "Dermatology Ward"
+      }
+    ]
+  }
+]

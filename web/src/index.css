@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.stripe-conflict {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(220, 38, 38, 0.25),
+    rgba(220, 38, 38, 0.25) 6px,
+    rgba(220, 38, 38, 0.08) 6px,
+    rgba(220, 38, 38, 0.08) 12px
+  );
+}
+
+.stripe-carryover {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(217, 119, 6, 0.22),
+    rgba(217, 119, 6, 0.22) 5px,
+    rgba(254, 243, 199, 0.7) 5px,
+    rgba(254, 243, 199, 0.7) 10px
+  );
+}
