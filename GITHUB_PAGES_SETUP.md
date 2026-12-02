@@ -34,7 +34,7 @@ git status
 
 ## 步驟 3：推送程式碼至 GitHub
 
-將 `<YOUR_GITHUB_USERNAME>` 替換為您的 GitHub 帳號後執行：
+確認遠端 Repository 指向您的 GitHub 帳號後執行推送（若需更換帳號可調整下方網址）：
 
 ```powershell
 git remote set-url origin https://bokumx@github.com/bokumx/clinical-trial-med-reconciler.git

@@ -1,104 +1,121 @@
-# ConMed-Reconciler — Consolidated Experimental Validation & Audit Report（統整實驗驗證與系統審計報告）
+# ConMed-Reconciler — 統整實驗驗證與系統審計報告
 
-> **Last Updated**: 2026-12-02 (UTC+8)  
-> **Machine-Readable Source**: [`web/src/data/evaluationResults.json`](../web/src/data/evaluationResults.json)  
-> **PhysioNet DUA Governance**: 100% offline local streaming from credentialed PhysioNet / OHDSI archives. **Zero PHI, zero raw patient rows, zero `subject_id`/`hadm_id`/`stay_id`, and zero clinical note text** are stored or published in this repository. All figures below are anonymous aggregate statistics.
+> **最後更新**：2026-12-02（UTC+8）  
+> **機讀數據來源**：[`web/src/data/evaluationResults.json`](../web/src/data/evaluationResults.json)  
+> **PhysioNet DUA 合規聲明**：所有真實資料庫統計均由具備授權之本機環境離線串流計算完成。本公開程式庫**不含任何受試者個資（PHI）、原始病歷列、`subject_id` / `hadm_id` / `stay_id` 或臨床文本原文**，所有呈現數值皆為匿名彙總統計。
 
 ---
 
-## 1. Study Overview & Dataset Versions（研究架構與資料版本）
+## 1. 研究設計與資料集版本
 
-| Component | Source / Version | Role in Study | Governance |
+| 模組構成 | 資料來源與版本 | 於本研究中之角色 | 資料治理與合規 |
 | :--- | :--- | :--- | :--- |
-| **Inpatient EHR** | `MIMIC-IV v3.1` (`364,627` patients) | Real-world CPOE, Pharmacy, ADT transfers & independent bedside eMAR | Local streaming only (excluded via `.gitignore`) |
-| **Terminology Standard** | `OHDSI Athena OMOP v5` (`NDC 20260823`, `RxNorm 20260601`, `ATC 2026-02-01`, `ICD10CM FY2027`, `ICD9CM v32`) | Multi-ingredient NDC → RxNorm → route-aware WHO ATC standardization | Local streaming only |
-| **Emergency Dept** | `MIMIC-IV-ED v2.2` | ED Pyxis dispenses & home `medrecon` → inpatient admission reconciliation | Local streaming only |
-| **Clinical Notes** | `MIMIC-IV-Note v2.2` | Structural audit of discharge note coverage, sections & explicit negation prevalence | Local streaming only |
-| **Rule Unit Specs** | `ml_pipeline/benchmark_80_cases.json` (`n = 80`) | Zero-parameter deterministic rule specification verification | 100% synthetic |
-| **Offline Bilingual NLP** | `web/src/data/nlpModelWeights.json` (`267.8 KB`) | Client-side `char_wb (2–4)` TF-IDF + L2 Logistic Regression with NegEx v2 | 100% synthetic templates, zero API key |
+| **住院電子病歷** | `MIMIC-IV v3.1`（`364,627` 位病患） | 真實世界 CPOE 醫囑、藥局調劑、ADT 轉床與獨立床邊 eMAR 給藥 | 僅本機離線串流（`.gitignore` 排除） |
+| **醫療詞彙標準** | `OHDSI Athena OMOP v5`（`NDC 20260823`、`RxNorm 20260601`、`ATC 2026-02-01`、`ICD10CM FY2027`、`ICD9CM v32`） | 保留複方之 NDC → RxNorm → 給藥途徑別 WHO ATC 標準化 | 僅本機離線串流 |
+| **急診紀錄** | `MIMIC-IV-ED v2.2` | 急診 Pyxis 給藥與居家用藥清單（`medrecon`）入院核對 | 僅本機離線串流 |
+| **出院病摘** | `MIMIC-IV-Note v2.2` | 出院病摘跨時期覆蓋率、段落結構與顯性否定詞出現比例審計 | 僅本機離線串流 |
+| **規則單元規格** | `ml_pipeline/benchmark_80_cases.json`（`n = 80`） | 無可調統計參數之確定性時序規則規格驗證 | 100% 合成資料 |
+| **離線雙語小模型** | `web/src/data/nlpModelWeights.json`（`267.8 KB`） | 瀏覽器端 `char_wb (2–4)` TF-IDF ＋ L2 邏輯迴歸（含一致 NegEx v2） | 100% 合成範本、零 API Key |
 
 ---
 
-## 2. Table 1A — 1,000,000-Row Prescription Terminology Audit（詞彙標準化百萬筆審計）
+## 2. Table 1A — 百萬筆真實處方詞彙標準化審計
 
-Scanned the first **`1,000,000`** rows of `hosp/prescriptions.csv.gz` (**`825,911`** `MAIN` medication prescriptions; `5,758 / 5,954` target cohort NDCs mapped via Athena with native 9-digit and 11-digit NDC support):
+本機串流掃描 `hosp/prescriptions.csv.gz` 前 **`1,000,000`** 筆處方（其中 **`825,911`** 筆為 `MAIN` 主藥品醫囑；目標佇列透過原生 9 碼與 11 碼 NDC 支援，共映射 `5,758 / 5,954` 筆目標 NDC）：
 
-| Standardization Layer | `MAIN` Coverage | Quality & Scope Audit |
+| 標準化層級 | `MAIN` 處方覆蓋率 | 比對機制與品質審計結果 |
 | :--- | :---: | :--- |
-| Local Offline Dictionary (`79` curated drug families) | `42.00%` | Free-text ASCII word-boundary match · **0** known 5-class substring miscoding regressions |
-| **OHDSI Athena OMOP v5 — RxNorm Ingredient** | **`92.85%`** | US NDC lookup (`97.89%` of valid NDCs) · Preserves **`5.05%`** (`38,726`) multi-ingredient combos |
-| **OHDSI Athena OMOP v5 — WHO ATC** | **`91.48%`** | RxNorm → WHO ATC with exact-token route-aware selection (ophthalmic vs. topical vs. systemic) |
+| 前端離線詞彙字典（`79` 類藥品家族） | `42.00%` | 自由文本三階段安全優先序 ＋ ASCII 詞邊界比對 · 已知 5 類子字串誤配回歸 = **`0`** |
+| **OHDSI Athena OMOP v5 — RxNorm 成分** | **`92.85%`** | 美國 NDC 結構化查表（有效 NDC 覆蓋 **`97.89%`**）· 完整保留 **`5.05%`**（`38,726` 筆）多成分複方 |
+| **OHDSI Athena OMOP v5 — WHO ATC** | **`91.48%`** | RxNorm → WHO ATC 依給藥途徑精確比對（區分眼用、外用與全身給藥） |
 
-> **Transportability Note**: Free-text dictionary matching and US NDC structural lookup are distinct tasks. For Taiwan hospital deployment, backend terminology services map **Taiwan NHI 10-digit drug codes（健保十碼藥品代碼）** to WHO ATC / RxNorm in place of US NDC.
+> **跨地區遷移性說明**：自由文本詞彙字典比對與美國 NDC 結構化查表分屬不同任務層級。於台灣醫療機構建置時，後端詞彙服務將串接**衛福部健保十碼藥品代碼（NHI Drug Code）**對照 WHO ATC / RxNorm，取代美國 NDC。
 
 ---
 
-## 3. Table 1B — Zero-Overlap Temporal Split & Cross-Module Shift（2008–2022 時間切分與覆蓋漂移）
+## 3. Table 1B — 2008–2022 零重疊時間切分與跨模組覆蓋漂移
 
-Partitioned all **`364,627`** MIMIC-IV v3.1 patients strictly by `anchor_year_group` with **`0` subject overlap** (`Train 2008–2016`: `249,513`; `Val 2017–2019`: `65,941`; `Test 2020–2022`: `49,173`), sampling a multi-transfer inpatient cohort (`n = 854` subjects, `2,073` admissions):
+將 MIMIC-IV v3.1 全體 **`364,627`** 位病患嚴格依 `anchor_year_group` 切分為三組零重疊時期（Train `2008–2016`：`249,513` 人；Val `2017–2019`：`65,941` 人；Test `2020–2022`：`49,173` 人，受試者重疊 = **`0`**），並抽取具多次轉床之住院佇列（`n = 854` 人，`2,073` 次住院）：
 
-| Temporal Window (Split) | Multi-Transfer Cohort `n` | ICD-10 Coding | Bedside eMAR Coverage | MIMIC-IV-Note v2.2 Coverage |
+| 時間視窗（切分） | 轉床佇列人數 `n` | ICD-10 編碼比例 | 床邊 eMAR 覆蓋率 | MIMIC-IV-Note v2.2 覆蓋率 |
 | :--- | :---: | :---: | :---: | :---: |
-| `2008–2016` (Train) | `287` | `39.2%` | `45.3%` | `65.2%` |
-| `2017–2019` (Validation) | `292` | `100.0%` | `96.6%` | `63.3%` |
-| **`2020–2022` (Held-Out Test)** | **`275`** | **`100.0%`** | **`98.4%`** | **`0.0%`** |
+| `2008–2016`（Train） | `287` | `39.2%` | `45.3%` | `65.2%` |
+| `2017–2019`（Validation） | `292` | `100.0%` | `96.6%` | `63.3%` |
+| **`2020–2022`（Held-Out Test）** | **`275`** | **`100.0%`** | **`98.4%`** | **`0.0%`** |
 
-### Cross-Module Linkage Audits
-- **MIMIC-IV-ED v2.2 Admission Medication Reconciliation**: `30.7%` (`637 / 2,073`) of cohort admissions entered through the ED (`531` stays with `3,823` Pyxis dispenses; `497` stays with `5,063` home `medrecon` rows). Linking standardized ED home `medrecon` ingredients to inpatient orders via Athena across `397` stays (`3,246` home-ingredient pairs) revealed **`64.7%` continued inpatient vs. `35.3%` held or discrepant upon admission**.
-- **MIMIC-IV-Note v2.2 Structural Audit**: Across `1,006` unique cohort admission discharge summaries (`48.5%` overall, `0.0%` in 2020–2022), median length is **`9,996` characters**, **`98.1%`** contain a `Discharge Medications` section, **`88.2%`** contain a `Brief Hospital Course` section, and **`85.0%`** contain explicit clinical negation cues.
+### 跨模組連結審計
+- **MIMIC-IV-ED v2.2 入院用藥核對**：佇列中 `30.7%`（`637 / 2,073`）住院次經急診收治（`531` 次含 `3,823` 筆 Pyxis 調劑紀錄；`497` 次含 `5,063` 筆居家 `medrecon` 清單）。經 Athena 將急診居家用藥成分與住院醫囑比對（`397` 次住院、`3,246` 筆居家藥品成分）後，顯示 **`64.7%` 於入院後續用**，而 **`35.3%` 則暫停或發生處方異動**。
+- **MIMIC-IV-Note v2.2 結構審計**：佇列共涵蓋 `1,006` 份獨立住院出院病摘（整體覆蓋率 `48.5%`，但 `2020–2022` 測試期為 `0.0%`）；病摘中位長度 **`9,996`** 字元，其中 **`98.1%`** 包含 `Discharge Medications` 段落、**`88.2%`** 包含 `Brief Hospital Course` 段落、**`85.0%`** 包含顯性臨床否定語句。
 
 ---
 
-## 4. Table 1C — Admission-Level (`hadm_id`) Non-Circular CPOE vs. Independent Bedside eMAR Study（住院層級無循環實測）
+## 4. Table 1C — 住院層級（`hadm_id`）無循環 CPOE vs. 獨立床邊 eMAR 實測
 
-To eliminate (1) circular eMAR self-evaluation, (2) pre-eMAR 2008–2016 historical admission contamination, and (3) cross-readmission $O(K^2)$ true-negative inflation in Cohen's $\kappa$, bedside eMAR serves strictly as an **independent held-out reference standard** on **eMAR-verified admissions only** (**`n = 684` subjects, `1,273` admissions, `9,059` inpatient patient-days**), evaluated on a **per-admission (`hadm_id`) drug-day grid** with **1,000× patient-cluster Bootstrap 95% CIs**:
+為同時消除（1）以 eMAR 自評造成之循環驗證、（2）2008–2016 未導入 eMAR 時期之歷史住院混雜，以及（3）跨次住院配對引起之 Cohen's $\kappa$ 真陰性 $O(K^2)$ 膨脹，本實驗嚴格將床邊 eMAR 定位為**獨立外部參考標準**，並鎖定**具 eMAR 佐證之住院次**（**`n = 684` 人、`1,273` 次住院、`9,059` 住院人日**），於單次住院（`hadm_id`）用藥人日網格上計算指標，以 1,000 次病患分群 Bootstrap 估計 95% 信賴區間：
 
-| Pipeline Stage (Fixed `1,273` eMAR Admissions, `n = 684`, `9,059` Pt-Days) | Alerts / 100 Pt-D `[95% CI]` | EDC / 100 Pt-D | Ghost % | Drug-Day Sens / PPV | Drug-Day F1 · Adm $\kappa$ `[95% CI]` | All ts-FP / Dup-Window FP `[95% CI]` |
+![MIMIC-IV v3.1 Admission-Level Non-Circular External Validation](figures/fig2_mimic_external_validation.png)
+
+| 系統階段（固定 `1,273` 次 eMAR 住院，`n = 684`，`9,059` 住院人日） | 告警 / 百人日 `[95% CI]` | EDC / 百人日 | 出院幽靈列 % | 用藥人日 Sens / PPV | 人日 F1 · 單院 $\kappa$ `[95% CI]` | 全告警時戳 / 純重複劑量窗偽重疊 `[95% CI]` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Stage A: CPOE Only (Naive Carry-Over, Raw Transfers) | `296.1` `[274.6, 318.2]` | `397.4` | `0.34%` | `98.9% / 49.4%` | `65.9% · 0.379` `[0.355, 0.401]` | `89.7%` `[89.0, 90.4]` |
-| Stage B: + Athena (Multi-Ingr NDC→ATC) & Pharmacy | `188.8` `[175.9, 202.7]` | `336.7` | `0.11%` | `98.5% / 61.7%` | `75.8% · 0.584` `[0.566, 0.601]` | `92.7%` `[91.9, 93.5]` |
-| **Stage C: + Fixed ADT & Inpatient State Machine (CPOE)** | **`188.7` `[175.9, 202.6]`** | **`489.8`** | **`0.09%`** | **`98.5% / 61.6%`** | **`75.8% · 0.584` `[0.566, 0.601]`** | **`91.8%` / Dup-Win `76.8%` `[74.9, 78.6]`** |
-| *Reference: Bedside eMAR-Defined Exposure (Workload Only)* | *`71.6` `[65.0, 78.8]`* | *`354.0`* | *`0.10%`* | *N/A (Ref)* | *Reference Standard (No Self-Eval)* | *N/A (Ref)* |
-| *Sensitivity: 2020–2022 Held-Out Test Stage C (`440` stays, `n = 275`, `3,681` Pt-D)* | *`198.4` (eMAR `80.1`)* | *`479.7`* | *`0.00%`* | *`98.7% / 62.3%`* | *`76.4% · 0.608` `[0.583, 0.631]`* | *`91.3%` / Dup-Win `74.8%` `[72.2, 78.1]`* |
+| Stage A：原始 CPOE（未清理醫囑、未區分住院順延） | `296.1` `[274.6, 318.2]` | `397.4` | `0.34%` | `98.9% / 49.4%` | `65.9% · 0.379` `[0.355, 0.401]` | `89.7%` `[89.0, 90.4]` |
+| Stage B：＋ Athena 複方標準化（NDC→ATC）與藥局清理 | `188.8` `[175.9, 202.7]` | `336.7` | `0.11%` | `98.5% / 61.7%` | `75.8% · 0.584` `[0.566, 0.601]` | `92.7%` `[91.9, 93.5]` |
+| **Stage C：＋ 修正 ADT 轉床與住院狀態機（純 CPOE）** | **`188.7` `[175.9, 202.6]`** | **`489.8`** | **`0.09%`** | **`98.5% / 61.6%`** | **`75.8% · 0.584` `[0.566, 0.601]`** | **`91.8%` / 重複劑量窗 `76.8%` `[74.9, 78.6]`** |
+| *參考基準：床邊 eMAR 實際給藥（僅報作業負荷，不自評）* | *`71.6` `[65.0, 78.8]`* | *`354.0`* | *`0.10%`* | *N/A (Ref)* | *獨立參考標準（零自評）* | *N/A (Ref)* |
+| *分層敏感度：`2020–2022` 測試視窗 Stage C（`440` 次住院，`n = 275`，`3,681` 人日）* | *`198.4`（eMAR `80.1`）* | *`479.7`* | *`0.00%`* | *`98.7% / 62.3%`* | *`76.4% · 0.608` `[0.583, 0.631]`* | *`91.3%` / 重複劑量窗 `74.8%` `[72.2, 78.1]`* |
 
-### Key Non-Circular Findings
-1. **Substantial CPOE-Only Gain (Zero eMAR Input)**: Stage A → C reduces alert density by **`-36.3%`** (`296.1 → 188.7` / 100 pt-days), lowers post-discharge ghost EDC rows to **`0.09%`** (**`0.00%`** in 2020–2022), eliminates **`26,805` erroneous inpatient carry-overs (`→ 0`)**, lifts bed-transfer duplicate detection **`27.0×`** (`16 → 432`), increases independent drug-day PPV from `49.4% → 61.6%` (per-admission $\kappa$: `0.379 → 0.584`, **`+0.205`**), and preserves sensitivity (`98.50% → 98.46%`) via short inpatient bridge tail restoration.
-2. **Intentional SDTM Splitting Tradeoff (Stage B → C EDC Rows)**: EDC proposals per 100 patient-days increase (`336.7 → 489.8`) because Stage C properly separates `4,681` dose/route titrations and `8,654` PRN/STAT orders into distinct CDISC SDTM `CM` rows rather than naively collapsing distinct regimens.
-3. **Stratified Duplicate-Only Dosing-Window Audit**: Isolating pure duplicate alerts (`n = 3,757`: `432` `ER_TO_WARD_DUPLICATE` + `3,325` `DUPLICATE_ORDER`, excluding titrations and PRN/STAT) and checking bedside eMAR overlap within each drug's pharmacological dosing interval still yields **`76.8%` `[74.9%, 78.6%]` false duplicate alerts** (`23.2%` true dosing-window overlap; all-alert strict timestamp FP `91.8%` vs. `68.2%` calendar-day — a `23.6`-pp same-day transition granularity artifact).
-4. **2020–2022 Held-Out Test Replication**: Modern admissions (`100%` ICD-10, `98.4%` eMAR) replicate and strengthen every finding: Stage C PPV `62.3%`, per-admission $\kappa$ `0.608 [0.583, 0.631]`, `0.00%` ghost rows, `-35.2%` alert density reduction vs. Stage A, duplicate dosing-window FP `74.8%`, and eMAR operational reference `80.1` alerts / 100 pt-days.
+### 無循環實證重點解析
+1. **純 CPOE 流程之實質增益（全程零 eMAR 輸入）**：由 Stage A 至 Stage C，告警密度降低 **`36.3%`**（`296.1 → 188.7` / 百人日），出院後幽靈 EDC 列降至 **`0.09%`**（`2020–2022` 測試視窗達 **`0.00%`**），住院誤計順延由 **`26,805` 筆歸零（`→ 0`）**，轉床重複醫囑檢出數增加 **`27.0` 倍**（`16 → 432`）；獨立用藥人日 PPV 由 `49.4%` 提升至 `61.6%`（單次住院 $\kappa$：`0.379 → 0.584`，`+0.205`），且透過短期院內銜接尾段保留機制，敏感度維持於 `98.50% → 98.46%`。
+2. **Stage B → C 之 EDC 列數權衡**：每百人日 EDC 建議列數由 `336.7` 增至 `489.8`，主因 Stage C 依 CDISC SDTM 規範將 `4,681` 筆劑量／途徑調整與 `8,654` 筆 PRN/STAT 獨立拆分為合規劑量列，而非錯誤合併不同處方。
+3. **純重複告警之藥理劑量窗分層審計**：自 Stage C 告警中抽離純重複開藥告警（`n = 3,757`：`432` 筆 `ER_TO_WARD_DUPLICATE` ＋ `3,325` 筆 `DUPLICATE_ORDER`，排除調藥與 PRN/STAT），改以各藥物藥理給藥間隔視窗檢核床邊 eMAR 重疊，仍有 **`76.8%` `[74.9%, 78.6%]`** 未於床邊實際重疊給藥（僅 `23.2%` 屬實質劑量窗重疊；全告警精確時戳非重疊為 `91.8%`、日曆日為 `68.2%`，反映 `23.6` 個百分點之同日換藥粒度差異）。
+4. **2020–2022 測試視窗分層複現**：在近代完整電子化時期（`100%` ICD-10、`98.4%` eMAR），所有趨勢均一致且更為穩定：Stage C PPV `62.3%`、單院 $\kappa$ `0.608 [0.583, 0.631]`、幽靈列 `0.00%`、告警密度較 Stage A 降 `35.2%`、純重複劑量窗偽重疊 `74.8%`、eMAR 作業參考基準為 `80.1` 告警 / 百人日。
 
 ---
 
-## 5. Tables 2 & 3 — Deterministic Rule Unit Specification Verification（80 組確定性規則單元規格）
+## 5. Tables 2 & 3 — 確定性規則單元規格驗證（80 組合成規格）
 
-Zero-parameter deterministic temporal rules verified across 6 clinical scenarios (`n = 80` synthetic specifications; no statistical split generalization claimed):
+以下針對六大規則情境（`n = 80` 合成單元規格）驗證無可調統計參數之確定性時序演算法（不宣稱規則之統計切分泛化）：
 
-| Rule Configuration | Specs Passed | Strict F1 | Leftover MAE |
+![Terminology Coverage, Rule Unit Verification, and Leak-Free NLP Baselines](figures/fig3_terminology_and_baselines.png)
+
+### Table 2. 規則消融比較（`n = 80`）
+
+| 規則配置 | 通過規格數 | 嚴格分類 F1 | 餘藥順延 MAE |
 | :--- | :---: | :---: | :---: |
-| Baseline 1: Raw String Overlap | `14 / 80` (`17.5%`) | `19.0%` | `2.27 d` |
-| Baseline 2: WHO ATC Overlap Only | `54 / 80` (`67.5%`) | `68.3%` | `2.85 d` |
-| **Proposed: Full Deterministic Rules (Ours)** | **`80 / 80` (`100.0%`)** | **`100.0%`** | **`0.00 d`** |
+| 對照組 1：純藥名字串重疊 | `14 / 80`（`17.5%`） | `19.0%` | `2.27 d` |
+| 對照組 2：僅 WHO ATC 標準化重疊 | `54 / 80`（`67.5%`） | `68.3%` | `2.85 d` |
+| **本系統：完整確定性規則引擎** | **`80 / 80`（`100.0%`）** | **`100.0%`** | **`0.00 d`** |
 
-- **Cross-Month Calendar Stress Test (`n = 26` early-refill cases)**: Deterministic calendar engine `0.00 d` MAE vs. uniform 30-day heuristic `0.50 d` MAE vs. no-carryover baseline `5.88 d` MAE.
+### Table 3. 六大規則驗證類別細分通過率（`n = 80`）
+
+| 規則驗證類別 | 個案數 | 純藥名字串 | 僅 WHO ATC | 完整確定性規則 |
+| :--- | :---: | :---: | :---: | :---: |
+| 轉床重複開藥（`ER_TO_WARD_DUPLICATE`） | `18` | `0%` | `100%` | **`100%`** |
+| 提早回診藥量順延（`EARLY_REFILL_LEFTOVER`） | `18` | `33%` | `100%` | **`100%`** |
+| 劑量調整分段（`DOSE_TITRATION`） | `14` | `0%` | `0%` | **`100%`** |
+| STAT / PRN 臨床例外（`PRN_STAT_CONTEXTUAL`） | `12` | `0%` | `0%` | **`100%`** |
+| 複合多重矛盾（`COMPOUND_MULTI_ANOMALY`） | `10` | `0%` | `100%` | **`100%`** |
+| 無矛盾對照組（`CLEAN_CONTROL`） | `8` | `100%` | `100%` | **`100%`** |
+
+- **跨月日曆算術壓力測試（`n = 28` 餘藥個案）**：確定性日曆引擎 MAE = **`0.00 d`**，對照固定 30 天近似月曆推估 **`1.14 d`** MAE，以及忽略餘藥順延基準 **`6.86 d`** MAE。
 
 ---
 
-## 6. Table 4 — Leak-Free Local Bilingual NLP & Exact McNemar Paired Tests（無洩漏雙語小模型）
+## 6. Table 4 — 無洩漏本地雙語小模型與精確 McNemar 配對檢定
 
-Trained with train/serve-aligned NegEx v2 (`char_wb` 2–4 grams, `max_df=0.85`, L2 Logistic Regression, exported to `267.8 KB` JSON) and evaluated via unique-template Nested 5-Fold CV (`0` template overlap), 1,000× Bootstrap 95% CIs, and log-space Exact Two-Sided McNemar paired tests:
+使用訓練與推論一致之 NegEx v2 雙語否定詞濾除（`char_wb` 2–4 grams、`max_df=0.85`、L2 邏輯迴歸，匯出 `267.8 KB` JSON 權重），於唯一範本層級執行 Nested 5-Fold 交叉驗證（`0` 範本重疊）、1,000 次 Bootstrap 95% CI 與對數空間精確雙尾 McNemar 配對檢定：
 
-| Task | `char_wb` Nested 5-Fold Macro-F1 `[95% CI]` | Paired Baseline Comparisons | Exact McNemar Test & Interpretation |
+| 評估任務 | `char_wb` Nested 5-Fold Macro-F1 `[95% CI]` | 配對基線比較（Macro-F1） | 精確 McNemar 檢定與方法學判讀 |
 | :--- | :---: | :--- | :--- |
-| **Indication (10-class `CMINDC`, `n = 160`)** | **`60.1%`** `[52.1%, 66.8%]` (Test `65.4%`, E2E `87.5%`) | Word-TFIDF `43.2%` · Majority `9.4%` | Beats Word-TFIDF **`p = 4.22e-05`** ($b=46, c=14$) & Majority `p < 0.0001`; validates char n-grams on unsegmented CJK/English while confirming ICD-10 + HITL remain required |
-| **AE / MH / Prophylaxis (`n = 66`)** | **`76.5%`** `[64.9%, 87.4%]` (Test `89.6%`, E2E `100.0%`) | **2-Line Rule `94.0%`** `[87.5%, 98.7%]` · Word-TFIDF `71.5%` | **2-Line Rule significantly outperforms linear text model (`p = 0.0039`, $b=0, c=9$)** — direct statistical justification for structured Trial Day 1 + protocol rules as primary, with linear NLP strictly as an interpretable text-only lower bound |
+| **用藥原因 10 類（`CMINDC`，`n = 160`）** | **`60.1%`** `[52.1%, 66.8%]`<br>（Test `65.4%` · E2E `87.5%`） | Word-TFIDF `43.2%` `[36.2%, 49.1%]` · 多數類 `2.9%`（Acc `9.4%`） | 顯著勝過 Word-TFIDF（**`p = 4.22e-05`**, $b=46, c=14$）與多數類（`p < 0.0001`）；驗證字元 n-gram 對未斷詞中英病歷之優勢，同時確認純線性文字模型須結合 ICD-10 與人工覆核 |
+| **AE / MH / 預防歸屬（`n = 66`）** | `76.5%` `[64.9%, 87.4%]`<br>（Test `89.6%` · E2E `100.0%`） | **兩行規則 `94.0%`** `[87.5%, 98.7%]` · Word-TFIDF `71.5%` `[58.6%, 82.7%]` | **兩行確定性規則顯著勝過小樣本線性文字分類器（`p = 0.0039`**, $b=0, c=9$；`char_wb` vs. `word` `p = 0.50`），提供直接統計佐證說明系統應以結構化 Trial Day 1 與方案規則為主，線性小模型僅作可解釋文字輔助下界 |
 
 ---
 
-## 7. Automated Engineering & Clinical Safety Verification（自動化與跨語言一致性驗證）
+## 7. 自動化工程品質與臨床安全驗證
 
-| Verification Suite | Scope | Result |
+| 驗證套件 | 測試涵蓋範圍 | 執行結果 |
 | :--- | :--- | :---: |
-| **Python Unit & Regression Tests** (`ml_pipeline/test_engine.py`) | Drug safety (`5-ASA`, solo `HCTZ`, combos, route-aware `Dexamethasone`/`Ketoconazole`, `>=500mL` fluids), dose/freq (`1/2 顆`, `50 µg`, `ONCE DAILY`, `STAT THEN Q8H`), engine rules (0-day OPD merge, Rule 3 bridge tail, Rule 5 MPR, NaN/Inf), NegEx v2, leakage-free splits | **`24 / 24 PASS`** |
-| **Cross-Language Fuzz Parity** (`Python` ↔ `TypeScript`) | 150 drug mappings + 100 dose parses + 80 frequency parses + 15 NegEx v2 cases + 200 randomized multi-order reconciliation patients | **`545 / 545 EXACT MATCHES`** |
-| **Frontend P0 Clinical Safety Assertions** (`TypeScript`) | `emarContradicted` non-merge guard, undated FHIR `UNKNOWN` safety, composite `SpO2 85%` CTCAE Grade 3, Excel/ROC dates, Chinese `care_setting`, Case A/B clinical invariants | **`13 / 13 PASS`** |
-| **Frontend Build & Compliance Scans** | `tsc -b && vite build`, API key scan, PhysioNet DUA raw-file scan, live offline browser E2E (`0` console errors, `0` external requests) | **100% PASS** |
+| **Python 單元與回歸測試**（`ml_pipeline/test_engine.py`） | 詞彙安全防護（`5-ASA`、單方 `HCTZ`、複方與未登錄複方、途徑別 `Dexamethasone`/`Ketoconazole`、`≥500 mL` 輸液）、劑量／頻次（`1/2 顆`、`50 µg`、`ONCE DAILY`、`STAT THEN Q8H`）、規則核心（0 天 OPD 銜接、Rule 3 短期橋接尾段、Rule 5 聯集 MPR、NaN/Inf）、NegEx v2、零洩漏切分 | **`24 / 24 PASS`** |
+| **Python ↔ TypeScript 跨語言 Fuzz 測試** | `150` 組藥品對應 ＋ `100` 組劑量解析 ＋ `80` 組頻次解析 ＋ `15` 組 NegEx v2 ＋ `200` 組隨機多筆醫囑核對個案 | **`545 / 545 EXACT MATCHES`** |
+| **前端 P0 臨床安全斷言**（TypeScript） | `emarContradicted` 防誤併保護、無日期 FHIR `"UNKNOWN"` 安全處理、複合生命徵象 `SpO2 85%` CTCAE Grade 3、Excel／民國年日期、中文就醫別對照、個案 A/B 不變量 | **`13 / 13 PASS`** |
+| **前端建置與合規掃描** | `tsc -b && vite build`、API Key 掃描、PhysioNet / Athena 原始檔 DUA 掃描、瀏覽器離線 E2E（`0` Console 錯誤、`0` 外部連線） | **100% PASS** |
