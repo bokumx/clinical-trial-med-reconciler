@@ -37,7 +37,7 @@ function listTsFiles(dir: string): string[] {
   return out;
 }
 
-describe("Shared SSOT Golden Contracts — Terminology (28 vectors)", () => {
+describe("Shared SSOT Golden Contracts — Terminology (44 vectors)", () => {
   for (const vec of goldenSuite.terminology_vectors) {
     it(`${vec.id}: ${vec.description}`, () => {
       const res = standardizeDrug(vec.input.raw_name, vec.input.route || "");
@@ -51,7 +51,7 @@ describe("Shared SSOT Golden Contracts — Terminology (28 vectors)", () => {
   }
 });
 
-describe("Shared SSOT Golden Contracts — 5-Field Dose Parser (16 vectors)", () => {
+describe("Shared SSOT Golden Contracts — 5-Field Dose Parser (24 vectors)", () => {
   for (const vec of goldenSuite.dose_parser_vectors) {
     it(`${vec.id}: parseDose("${vec.input}")`, () => {
       const got = parseDose(vec.input);
@@ -64,7 +64,7 @@ describe("Shared SSOT Golden Contracts — 5-Field Dose Parser (16 vectors)", ()
   }
 });
 
-describe("Shared SSOT Golden Contracts — Frequency Parser (14 vectors)", () => {
+describe("Shared SSOT Golden Contracts — Frequency Parser (24 vectors)", () => {
   for (const vec of goldenSuite.frequency_parser_vectors) {
     it(`${vec.id}: parseFrequency("${vec.input}")`, () => {
       const got = parseFrequency(vec.input);
@@ -81,7 +81,7 @@ describe("Shared SSOT Golden Contracts — Frequency Parser (14 vectors)", () =>
   }
 });
 
-describe("Shared SSOT Golden Contracts — Date & ROC Parser (8 vectors)", () => {
+describe("Shared SSOT Golden Contracts — Date & ROC Parser (16 vectors)", () => {
   for (const vec of goldenSuite.date_parser_vectors) {
     it(`${vec.id}: parsePartialOrFullDate("${vec.input}")`, () => {
       const got = parsePartialOrFullDate(vec.input);
@@ -97,7 +97,7 @@ describe("Shared SSOT Golden Contracts — Date & ROC Parser (8 vectors)", () =>
   }
 });
 
-describe("Shared SSOT Golden Contracts — Bilingual NegEx v2 (8 vectors)", () => {
+describe("Shared SSOT Golden Contracts — Bilingual NegEx v2 (14 vectors)", () => {
   for (const vec of goldenSuite.negex_vectors) {
     it(`${vec.id}: scrubNegatedClauses`, () => {
       const cleaned = scrubNegatedClauses(vec.input).toLowerCase();
@@ -111,7 +111,7 @@ describe("Shared SSOT Golden Contracts — Bilingual NegEx v2 (8 vectors)", () =
   }
 });
 
-describe("Shared SSOT Golden Contracts — Temporal Reconciliation (14 vectors incl. PO != NG & eMAR contradiction)", () => {
+describe("Shared SSOT Golden Contracts — Temporal Reconciliation & Multi-Source Triage (28 vectors)", () => {
   for (const vec of goldenSuite.reconciliation_vectors) {
     it(`${vec.id}: ${vec.description}`, () => {
       const res = reconcileOrdersTS(
@@ -124,6 +124,9 @@ describe("Shared SSOT Golden Contracts — Temporal Reconciliation (14 vectors i
 
       if ("anomaly_types" in exp) {
         expect(res.anomalies.map((a) => a.type)).toEqual(exp.anomaly_types);
+      }
+      if ("excluded_count" in exp) {
+        expect(res.excluded_orders.length).toBe(exp.excluded_count);
       }
       if ("cross_brand_caught" in exp) {
         expect(res.anomalies.map((a) => a.cross_brand_caught)).toEqual(exp.cross_brand_caught);

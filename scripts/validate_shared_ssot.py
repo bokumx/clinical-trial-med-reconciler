@@ -187,8 +187,8 @@ def validate_golden_suite(errors: list[str]) -> dict:
                 seen_ids.add(vid)
             total += 1
 
-    if total < 50:
-        errors.append(f"golden_reconciliation_suite.v1.json: expected >=50 golden vectors, got {total}")
+    if total < 150:
+        errors.append(f"golden_reconciliation_suite.v1.json: expected >=150 golden vectors, got {total}")
 
     # Live-verify terminology, dose, and frequency vectors against ml_pipeline/drug_dictionary.py
     sys.path.insert(0, os.path.join(REPO_ROOT, "ml_pipeline"))
@@ -232,7 +232,7 @@ def validate_golden_suite(errors: list[str]) -> dict:
 
 def validate_repo_guardrails(lex: dict, errors: list[str]) -> None:
     banned_terms: list[str] = lex.get("banned_tc_terms", [])
-    scan_roots = ["shared", "scripts", "experiments", "ml_pipeline", "web/src", "docs"]
+    scan_roots = ["shared", "conmed_engine", "scripts", "experiments", "ml_pipeline", "web/src", "docs"]
     exempt_for_banned = {
         os.path.normpath(LEXICON_PATH),
         os.path.normpath(os.path.abspath(__file__)),

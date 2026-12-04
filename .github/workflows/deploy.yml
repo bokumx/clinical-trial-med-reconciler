@@ -23,7 +23,7 @@ jobs:
 
       - name: Security & PhysioNet DUA check
         run: |
-          if grep -rnE "(AIza[0-9A-Za-z\-_]{35}|sk-[a-zA-Z0-9]{20,})" web/src ml_pipeline shared scripts experiments; then
+          if grep -rnE "(AIza[0-9A-Za-z\-_]{35}|sk-[a-zA-Z0-9]{20,})" web/src conmed_engine ml_pipeline shared scripts experiments; then
             echo "ERROR: Potential API key detected! Aborting deployment."
             exit 1
           fi

@@ -18,7 +18,7 @@ jobs:
 
       - name: Security & PhysioNet DUA check
         run: |
-          if grep -rnE "(AIza[0-9A-Za-z\-_]{35}|sk-[a-zA-Z0-9]{20,})" web/src ml_pipeline shared scripts experiments; then
+          if grep -rnE "(AIza[0-9A-Za-z\-_]{35}|sk-[a-zA-Z0-9]{20,})" web/src conmed_engine ml_pipeline shared scripts experiments; then
             echo "ERROR: Potential API key detected!"
             exit 1
           fi
@@ -33,14 +33,14 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Validate shared/ SSOT (zero third-party dependencies)
+      - name: Validate shared/ SSOT & zero-dep conmed_engine
         run: python scripts/validate_shared_ssot.py
 
       - name: Install Python test dependencies & run unit tests + ruff
         run: |
           python -m pip install --upgrade pip
           pip install numpy pandas scikit-learn pytest ruff
-          ruff check scripts/validate_shared_ssot.py ml_pipeline/drug_dictionary.py
+          ruff check conmed_engine scripts/validate_shared_ssot.py scripts/verify_cross_lang_parity.py ml_pipeline/drug_dictionary.py ml_pipeline/reconciliation_engine.py
           python -m unittest ml_pipeline/test_engine.py -v
 
       - name: Setup Node.js 20
@@ -56,3 +56,6 @@ jobs:
           npm ci
           npm test
           npm run build
+
+      - name: Verify 100% Python <-> TypeScript cross-language parity (150 golden + longitudinal cases)
+        run: python scripts/verify_cross_lang_parity.py

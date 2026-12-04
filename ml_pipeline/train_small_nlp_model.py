@@ -322,65 +322,13 @@ EVIDENCE_CUE_KEYWORDS = {
 }
 
 
-def scrub_negated_clauses(text: str) -> str:
-    """NegEx-style bilingual negation scrubber synchronized 1:1 with web/src/engine/localNlpModel.ts."""
-    out = text or ""
-    pseudo_pairs = [
-        (r"無效", " __PSEUDO_INEFF__ "),
-        (r"無明顯改善|無改善|無緩解|沒有改善", " __PSEUDO_NOIMP__ "),
-        (r"無法控制", " __PSEUDO_UNCTRL__ "),
-        (r"無法入睡", " __PSEUDO_NO_SLEEP__ "),
-        (r"無法忍受", " __PSEUDO_UNBEAR__ "),
-        (r"無力", " __PSEUDO_WEAK__ "),
-        (r"\bno improvement\b", " __PSEUDO_EN_NOIMP__ "),
-        (r"\bwithout relief\b", " __PSEUDO_EN_NOREL__ "),
-        (r"\bnot controlled\b", " __PSEUDO_EN_UNCTRL__ "),
-        (r"\bgram[- ]negative\b", " __PSEUDO_EN_GRAMNEG__ "),
-    ]
-    for pat, tok in pseudo_pairs:
-        out = re.sub(pat, tok, out, flags=re.IGNORECASE)
+import sys as _sys
 
-    # Postfix/prefix short clinical negation cues: 'Fever (-)', 'HTN (-)', 'non-febrile', 'afebrile', 'X was ruled out'
-    out = re.sub(r"\b[a-z][a-z0-9/\-]{1,20}\s*\(\s*-\s*\)", " ", out, flags=re.IGNORECASE)
-    out = re.sub(r"\bnon-[a-z][a-z\-]{1,24}\b", " ", out, flags=re.IGNORECASE)
-    out = re.sub(r"\bafebrile\b", " ", out, flags=re.IGNORECASE)
-    out = re.sub(r"\b[a-z][a-z0-9\-]{2,24}\s+(?:was|is|were)\s+ruled\s+out\b", " ", out, flags=re.IGNORECASE)
+_REPO_ROOT_NLP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _REPO_ROOT_NLP not in _sys.path:
+    _sys.path.insert(0, _REPO_ROOT_NLP)
 
-    # English NegEx: allows comma-separated ROS lists ('Denies fever, nausea, or rash') while stopping at . ; contrastives or vitals
-    out = re.sub(
-        r"(?:\bw/o\b|\br/o\b|\b(?:no history of|denies|denied|negative for|without evidence of|without|ruled out|"
-        r"no evidence of|no known|free of|no|not)\b)"
-        r"(?:(?:\s+|,\s*)(?!but\b|however\b|although\b|except\b|yet\b|though\b|developed\b|started\b|"
-        r"prescribed\b|requiring\b|confirmed\b|bt\s+\d|bp\s+\d)[^.;\n，。；、\s]+){1,10}",
-        " ",
-        out,
-        flags=re.IGNORECASE,
-    )
-
-    # Chinese NegEx: stops strictly at half-width/full-width punctuation, vitals, '因', or contrastive terminators
-    out = re.sub(
-        r"(?:沒有|並無|未見|未有|不曾|否認|排除|無)(?:明顯)?"
-        r"(?:(?!但|惟|唯|卻|而|仍|因|出現|伴隨|合併|開立|給予|，|。|；|、|,|\.|;|:|\n|\s+(?:bp|bt)\s+\d).){1,14}",
-        " ",
-        out,
-        flags=re.IGNORECASE,
-    )
-
-    for tok, orig in [
-        ("__PSEUDO_INEFF__", "無效"),
-        ("__PSEUDO_NOIMP__", "無改善"),
-        ("__PSEUDO_UNCTRL__", "無法控制"),
-        ("__PSEUDO_NO_SLEEP__", "無法入睡"),
-        ("__PSEUDO_UNBEAR__", "無法忍受"),
-        ("__PSEUDO_WEAK__", "無力"),
-        ("__PSEUDO_EN_NOIMP__", "no improvement"),
-        ("__PSEUDO_EN_NOREL__", "without relief"),
-        ("__PSEUDO_EN_UNCTRL__", "not controlled"),
-        ("__PSEUDO_EN_GRAMNEG__", "gram negative"),
-    ]:
-        out = out.replace(tok, orig)
-
-    return re.sub(r"\s+", " ", out).strip()
+from conmed_engine.parsers import scrub_negated_clauses  # noqa: E402
 
 
 def _augment_train_only(
