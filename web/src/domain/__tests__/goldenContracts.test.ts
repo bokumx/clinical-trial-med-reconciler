@@ -16,7 +16,6 @@ import {
   toCdiscRoute,
 } from "../index";
 import {
-  SAMPLE_MIMIC_IV_CSV,
   SAMPLE_UPLOAD_CSV,
   csvCell,
   parseOrdersCsv,
@@ -180,15 +179,20 @@ describe("Domain Architectural Guards & Adapters", () => {
     }
   });
 
-  it("parses standard & MIMIC-IV CSV samples and neutralizes CSV formula injection", () => {
+  it("parses standard & generic EHR prescription CSV schemas and neutralizes CSV formula injection", () => {
     const std = parseOrdersCsv(SAMPLE_UPLOAD_CSV);
     expect(std.detectedFormat).toBe("standard");
     expect(std.orders.length).toBe(5);
 
-    const mimic = parseOrdersCsv(SAMPLE_MIMIC_IV_CSV);
-    expect(mimic.detectedFormat).toBe("mimic-iv-3.1");
-    expect(mimic.orders.length).toBe(14);
-    expect(mimic.subjectIds).toEqual(["99000001"]);
+    const genericEhrCsv = [
+      "subject_id,pharmacy_id,starttime,stoptime,drug,dose_val_rx,dose_unit_rx,doses_per_24_hrs,route,careunit",
+      "SUBJ-SYN-01,1001,2026-02-05 09:00:00,2026-03-04 09:00:00,Amlodipine,5,mg,1,PO,Outpatient Clinic",
+      "SUBJ-SYN-01,1002,2026-03-14 21:30:00,2026-03-16 21:30:00,Acetaminophen,500,mg,4,PO,Emergency Department",
+    ].join("\n");
+    const ehrParsed = parseOrdersCsv(genericEhrCsv);
+    expect(ehrParsed.detectedFormat).toBe("ehr-rx-export");
+    expect(ehrParsed.orders.length).toBe(2);
+    expect(ehrParsed.subjectIds).toEqual(["SUBJ-SYN-01"]);
 
     expect(csvCell("=SUM(A1:A2)")).toBe("\"'=SUM(A1:A2)\"");
     expect(csvCell("+1234")).toBe("\"'+1234\"");

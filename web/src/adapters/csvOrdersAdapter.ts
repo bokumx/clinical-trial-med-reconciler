@@ -1,5 +1,5 @@
 /**
- * CSV Medication Order Adapter (Standard Taiwan/English CSV + MIMIC-IV v3.1 CSV schema).
+ * CSV Medication Order Adapter (Standard Taiwan/English Hospital CSV + Generic EHR Prescription CSV).
  * Isolated in adapters/ so web/src/domain/ remains 100% pure and I/O-free.
  */
 
@@ -56,7 +56,7 @@ function normalizeCsvSetting(raw: string): string {
 export interface ParsedOrdersCsvResult {
   orders: RawOrderInput[];
   ordersBySubject: Record<string, RawOrderInput[]>;
-  detectedFormat: "mimic-iv-3.1" | "standard";
+  detectedFormat: "ehr-rx-export" | "standard";
   totalRows: number;
   skippedRows: number;
   subjectIds: string[];
@@ -151,7 +151,7 @@ export function parseOrdersCsv(csvText: string): ParsedOrdersCsvResult {
       const doseStr = `${dv} ${du}`.trim() || ps || "1 unit";
 
       const item: RawOrderInput = {
-        order_id: iPharm >= 0 && cols[iPharm] ? `MIMIC-${cols[iPharm]}-${r}` : `MIMIC-${String(r).padStart(4, "0")}`,
+        order_id: iPharm >= 0 && cols[iPharm] ? `RX-${cols[iPharm]}-${r}` : `RX-${String(r).padStart(4, "0")}`,
         drug_name_raw: drug,
         dose: doseStr,
         frequency: iDoses24 >= 0 ? dosesPer24hToFreq(cols[iDoses24]) : "UNKNOWN",
@@ -169,7 +169,7 @@ export function parseOrdersCsv(csvText: string): ParsedOrdersCsvResult {
     return {
       orders: subjectIds.length > 0 ? ordersBySubject[subjectIds[0]] : [],
       ordersBySubject,
-      detectedFormat: "mimic-iv-3.1",
+      detectedFormat: "ehr-rx-export",
       totalRows: lines.length - 1,
       skippedRows,
       subjectIds: subjectIds.filter((s) => s !== "SINGLE_SUBJECT"),
@@ -234,21 +234,4 @@ ORD-002,Norvasc 5mg Tab,5 mg,QD,PO,2026-03-01,28,OPD,Cardiology OPD
 ORD-003,Norvasc 5mg Tab,5 mg,QD,PO,2026-03-22,28,OPD,Cardiology OPD
 ORD-004,Panadol 500mg Tab,500 mg,QID,PO,2026-03-18,3,WARD,General Med Ward 5A
 ORD-005,Panadol 500mg Tab,500 mg,QID,PO,2026-03-19,5,WARD,Oncology Ward 8B
-`;
-
-export const SAMPLE_MIMIC_IV_CSV = `subject_id,hadm_id,pharmacy_id,starttime,stoptime,drug,dose_val_rx,dose_unit_rx,doses_per_24_hrs,route,careunit
-99000001,29000001,500101,2026-02-05 09:00:00,2026-03-04 09:00:00,Amlodipine,5,mg,1,PO,Outpatient Clinic
-99000001,29000001,500102,2026-02-05 09:00:00,2026-03-04 09:00:00,Metformin,500,mg,2,PO,Outpatient Clinic
-99000001,29000001,500103,2026-02-26 10:00:00,2026-03-25 10:00:00,Amlodipine,5,mg,1,PO,Outpatient Clinic
-99000001,29000001,500104,2026-02-26 10:00:00,2026-03-25 10:00:00,Metformin,500,mg,2,PO,Outpatient Clinic
-99000001,29000001,500105,2026-03-10 14:00:00,2026-04-06 14:00:00,Amlodipine,10,mg,1,PO,Outpatient Clinic
-99000001,29000001,500106,2026-03-14 21:30:00,2026-03-16 21:30:00,Acetaminophen,500,mg,4,PO,Emergency Department
-99000001,29000001,500107,2026-03-14 21:30:00,2026-03-14 22:00:00,Ketorolac,30,mg,1,IV,Emergency Department
-99000001,29000001,500108,2026-03-15 03:00:00,2026-03-19 03:00:00,"Amoxicillin / Clavulanic Acid",1000,mg,2,PO,Medicine Ward 5A
-99000001,29000001,500109,2026-03-15 11:00:00,2026-03-19 11:00:00,Acetaminophen,500,mg,4,PO,Oncology Ward 8B
-99000001,29000001,500110,2026-03-15 11:00:00,2026-03-21 11:00:00,"Amoxicillin / Clavulanic Acid",1000,mg,2,PO,Oncology Ward 8B
-99000001,29000001,500111,2026-03-15 11:00:00,2026-03-21 11:00:00,"0.9% Sodium Chloride, Flush",10,mL,3,IV,Oncology Ward 8B
-99000001,29000001,500112,2026-03-16 17:00:00,2026-03-19 17:00:00,Potassium Chloride,600,mg,3,PO,Oncology Ward 8B
-99000001,29000001,500113,2026-03-17 14:00:00,2026-03-21 14:00:00,Cetirizine,10,mg,1,PO,Oncology Ward 8B
-99000001,29000001,500114,2026-03-21 14:00:00,2026-03-23 14:00:00,"Amoxicillin / Clavulanic Acid",1000,mg,2,PO,Discharge Rx
 `;

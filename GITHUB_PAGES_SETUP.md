@@ -1,6 +1,6 @@
-# GitHub Pages 部署與 PhysioNet DUA 安全檢核指南
+# GitHub Pages 部署與資料隱私檢核指南
 
-本專案為 **100% 瀏覽器離線運行、零 API Key、零個資／零 MIMIC 原始檔** 的靜態研究作品集，透過 `.github/workflows/deploy.yml` 即可在推送至 `main` 分支後自動完成單元測試、安全與 DUA 掃描並上線 GitHub Pages。
+本專案為 **100% 瀏覽器離線運行、零 API Key、零真實病患個資（Zero PHI）** 的臨床試驗併用藥物核對研究原型，透過 `.github/workflows/deploy.yml` 於推送至 `main` 分支後自動執行單元測試、跨語言一致性驗證、安全掃描並部署至 GitHub Pages。
 
 ---
 
@@ -15,29 +15,29 @@
 
 ---
 
-## 步驟 2：推送前安全與 PhysioNet DUA 檢查
+## 步驟 2：推送前安全與零個資檢查
 
 在專案根目錄執行：
 
-```powershell
-cd C:\Users\Jason\.gemini\antigravity\scratch\conmed-reconciler-ai
+```bash
+cd /path/to/conmed-reconciler-ai
 git status
 ```
 
 確認即將上傳的清單中：
-- 零 `.env`、`*.key`、API Key。
-- 零 MIMIC-IV／OHDSI Athena／ED／Note 原始 `.zip` 或 `.csv.gz` 檔案（僅包含匿名統計結果 `web/src/data/evaluationResults.json` 與全合成教學個案）。
+- 零 `.env`、`*.key`、API Key 或個人 Token。
+- 零真實病患個資（PHI）或受管制醫療資料庫原始檔（公開頁面僅使用 100% 合成歷程個案與標準規範測試集）。
 
-> `.github/workflows/deploy.yml` 亦內建自動 CI 檢查：每次推送皆會自動執行金鑰掃描、原始檔 DUA 檢查、24 項 Python 單元測試與前端 TypeScript 建置。
+> `.github/workflows/ci.yml` 與 `.github/workflows/deploy.yml` 亦內建自動 CI 檢查：每次推送皆會自動執行金鑰掃描、SSOT 驗證、Python/Vitest 單元測試、跨語言一致性檢核與前端建置。
 
 ---
 
 ## 步驟 3：推送程式碼至 GitHub
 
-確認遠端 Repository 指向您的 GitHub 帳號後執行推送（若需更換帳號可調整下方網址）：
+確認遠端 Repository 指向您的 GitHub 帳號後執行推送：
 
-```powershell
-git remote set-url origin https://bokumx@github.com/bokumx/clinical-trial-med-reconciler.git
+```bash
+git remote set-url origin https://github.com/<your-username>/clinical-trial-med-reconciler.git
 git push -u origin main
 ```
 
@@ -50,5 +50,5 @@ git push -u origin main
 3. 切換至 **`Actions`** 分頁，確認 `Deploy ConMed-Reconciler to GitHub Pages` 全數通過。
 4. 上線後專屬展示網址：
    ```text
-   https://bokumx.github.io/clinical-trial-med-reconciler/
+   https://<your-username>.github.io/clinical-trial-med-reconciler/
    ```

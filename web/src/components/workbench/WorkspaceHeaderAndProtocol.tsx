@@ -5,7 +5,7 @@
 
 import React, { useRef, useState } from "react";
 import { TrialProtocolConfig } from "../../domain";
-import { SAMPLE_MIMIC_IV_CSV, SAMPLE_UPLOAD_CSV, downloadTextFile } from "../../adapters";
+import { SAMPLE_UPLOAD_CSV, downloadTextFile } from "../../adapters";
 import {
   COMMON_PREMED_CANDIDATES,
   LONGITUDINAL_CASES,
@@ -93,15 +93,6 @@ export const WorkspaceHeaderAndProtocol: React.FC<Props> = ({
             className="rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-600 hover:border-slate-300"
           >
             {t.downloadSampleCsvBtn}
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              downloadTextFile("mimic_iv_3_1_prescriptions_template.csv", SAMPLE_MIMIC_IV_CSV, "text/csv;charset=utf-8")
-            }
-            className="rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-600 hover:border-slate-300"
-          >
-            {t.downloadMimicCsvBtn}
           </button>
         </div>
       </div>

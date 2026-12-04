@@ -105,7 +105,7 @@ export interface PatientWorkspaceState {
   csvSubjects: CsvSubjectEntry[];
   activeCsvSubjectIdx: number;
   csvFileName: string;
-  csvDetectedFormat: "mimic-iv-3.1" | "standard";
+  csvDetectedFormat: "ehr-rx-export" | "standard";
 }
 
 export type PatientWorkspaceAction =
@@ -117,7 +117,7 @@ export type PatientWorkspaceAction =
         subjects: CsvSubjectEntry[];
         subjectIdx: number;
         fileName: string;
-        detectedFormat: "mimic-iv-3.1" | "standard";
+        detectedFormat: "ehr-rx-export" | "standard";
         totalRows: number;
         skippedRows: number;
         lang: Lang;
@@ -222,8 +222,8 @@ export function patientWorkspaceReducer(
         activeCaseId: "custom-csv",
         patientCode: subjEntry.maskedCode,
         demographics: {
-          zh: `自訂匯入檔案（${detectedFormat === "mimic-iv-3.1" ? "MIMIC-IV v3.1 格式" : "標準 CSV"} · 已去識別化隔離）`,
-          en: `Custom Imported File (${detectedFormat === "mimic-iv-3.1" ? "MIMIC-IV v3.1 Schema" : "Standard CSV"} · Masked & Isolated)`,
+          zh: `自訂匯入檔案（${detectedFormat === "ehr-rx-export" ? "醫院處方匯出格式" : "標準 CSV"} · 已去識別化隔離）`,
+          en: `Custom Imported File (${detectedFormat === "ehr-rx-export" ? "Hospital Rx Export Schema" : "Standard CSV"} · Masked & Isolated)`,
         },
         clinicalCourse: {
           zh: `本資料為本地端瀏覽器匯入之 ${fileName}（全程不上傳伺服器），本受試者共解析 ${parsed.length} 筆醫囑（處方時間範圍 ${spanText}；已自動清空前一位受試者之 SOAP 病歷以杜絕跨病患資料污染）。因單一 CSV 未附帶診斷／檢驗表，試驗日後新增用藥將標記為「待 PI 判定」，請先核對並設定正確之 Trial Day 1。`,
@@ -233,8 +233,8 @@ export function patientWorkspaceReducer(
           kind: "csv",
           titleZh: `本地端 CSV 匯入檔案：${fileName}`,
           titleEn: `Local CSV Import: ${fileName}`,
-          subtitleZh: `${detectedFormat === "mimic-iv-3.1" ? "MIMIC-IV v3.1 格式" : "標準醫囑 CSV"} ｜ 本受試者 ${parsed.length} 筆（全檔 ${totalRows} 列${skippedRows > 0 ? `，已濾除 ${skippedRows} 列無效／BASE 稀釋液` : ""}；全程瀏覽器離線運算）`,
-          subtitleEn: `${detectedFormat === "mimic-iv-3.1" ? "MIMIC-IV v3.1 Schema" : "Standard CSV"} | ${parsed.length} orders for subject (${totalRows} total rows${skippedRows > 0 ? `, ${skippedRows} BASE/invalid skipped` : ""}; 100% offline)`,
+          subtitleZh: `${detectedFormat === "ehr-rx-export" ? "醫院處方匯出 CSV" : "標準醫囑 CSV"} ｜ 本受試者 ${parsed.length} 筆（全檔 ${totalRows} 列${skippedRows > 0 ? `，已濾除 ${skippedRows} 列無效／BASE 稀釋液` : ""}；全程瀏覽器離線運算）`,
+          subtitleEn: `${detectedFormat === "ehr-rx-export" ? "Hospital Rx Export Schema" : "Standard CSV"} | ${parsed.length} orders for subject (${totalRows} total rows${skippedRows > 0 ? `, ${skippedRows} BASE/invalid skipped` : ""}; 100% offline)`,
         },
         orders: parsed,
         adtTransfers: [],
@@ -247,7 +247,7 @@ export function patientWorkspaceReducer(
         clinicalNote: "",
         allowSoapSandboxEdit: false,
         protocolConfig: NEUTRAL_EXTERNAL_PROTOCOL(
-          detectedFormat === "mimic-iv-3.1" ? "MIMIC-IV-CSV" : "CUSTOM-CSV-2026"
+          detectedFormat === "ehr-rx-export" ? "EHR-RX-CSV-2026" : "CUSTOM-CSV-2026"
         ),
         trialDay1: /^\d{4}-\d{2}-\d{2}$/.test(inferredDay1) ? inferredDay1 : "",
         csvSubjects: subjects,
@@ -377,12 +377,12 @@ export function usePatientWorkspaceReducer(
           type: "SET_UPLOAD_NOTICE",
           payload:
             lang === "zh"
-              ? `無法自 ${file.name} 解析有效醫囑（請確認包含 drug / start_date 或 MIMIC-IV starttime / drug 欄位，且非空白檔）。`
-              : `No valid medication orders could be parsed from ${file.name}. Verify required columns (drug, start_date or MIMIC-IV starttime, drug).`,
+              ? `無法自 ${file.name} 解析有效醫囑（請確認包含 drug_name_raw / start_date 或 starttime / drug 欄位，且非空白檔）。`
+              : `No valid medication orders could be parsed from ${file.name}. Verify required columns (drug_name_raw, start_date or starttime, drug).`,
         });
         return;
       }
-      const prefix = detectedFormat === "mimic-iv-3.1" ? "STUDY-MIMIC-ANON" : "STUDY-CSV-ANON";
+      const prefix = detectedFormat === "ehr-rx-export" ? "STUDY-EHR-ANON" : "STUDY-CSV-ANON";
       const subjects: CsvSubjectEntry[] = rawKeys.map((k, idx) => ({
         maskedCode: `${prefix}-${String(idx + 1).padStart(3, "0")}`,
         orders: ordersBySubject[k],
