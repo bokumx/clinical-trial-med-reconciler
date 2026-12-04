@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Zero-dependency Single Source of Truth (SSOT) validator for shared/ artifacts.
 
