@@ -1,10 +1,10 @@
 /**
- * Stage 4: Standardized Multi-Drug EDC ConMed Review Table (HITL + Export + Review Log Prototype).
+ * Stage 4: Standardized Multi-Drug EDC ConMed Review Table (HITL + Live 12-Rule SDTM Validator + Export).
  * Delegates row-level editing state to memoized EdcReviewRow instances.
  */
 
 import React, { useCallback, useState } from "react";
-import { SaeHospitalizationEvent } from "../../domain";
+import { SaeHospitalizationEvent, SdtmPackage, SdtmValidationReport } from "../../domain";
 import { AuditLogEntry, EnrichedEdcRow, RowEditDraft } from "../../hooks";
 import { Lang, TRANSLATIONS } from "../../i18n/translations";
 import { EdcReviewRow } from "./EdcReviewRow";
@@ -14,10 +14,15 @@ interface Props {
   saeEvents: SaeHospitalizationEvent[];
   enrichedEdcRows: EnrichedEdcRow[];
   auditLogs: AuditLogEntry[];
+  sdtmPackage: SdtmPackage;
+  sdtmValidation: SdtmValidationReport;
   onApprove: (row: EnrichedEdcRow) => void;
   onToggleOngoing: (row: EnrichedEdcRow) => void;
   onCommitEdit: (row: EnrichedEdcRow, draft: RowEditDraft) => { ok: boolean; error?: string };
   onExportEdcCsv: () => void;
+  onExportSuppcmCsv: () => void;
+  onExportRelrecCsv: () => void;
+  onExportDatasetJson: () => void;
   onExportDrugMapCsv: () => void;
   onExportFhirJson: () => void;
   onExportAuditJson: () => void;
@@ -28,16 +33,22 @@ export const Stage4EdcReviewTable: React.FC<Props> = ({
   saeEvents,
   enrichedEdcRows,
   auditLogs,
+  sdtmPackage,
+  sdtmValidation,
   onApprove,
   onToggleOngoing,
   onCommitEdit,
   onExportEdcCsv,
+  onExportSuppcmCsv,
+  onExportRelrecCsv,
+  onExportDatasetJson,
   onExportDrugMapCsv,
   onExportFhirJson,
   onExportAuditJson,
 }) => {
   const t = TRANSLATIONS[lang];
   const [expandedXaiRowId, setExpandedXaiRowId] = useState<string | null>(null);
+  const [showSdtmRules, setShowSdtmRules] = useState(false);
 
   const handleToggleXai = useCallback((rowKey: string) => {
     setExpandedXaiRowId((prev) => (prev === rowKey ? null : rowKey));
@@ -46,9 +57,89 @@ export const Stage4EdcReviewTable: React.FC<Props> = ({
   return (
     <>
       <div className="border-t border-slate-200 pt-6">
-        <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Stage 4</div>
-        <h3 className="text-sm font-bold text-slate-900">{t.edcTableTitle}</h3>
-        <p className="mt-1 text-xs text-slate-600">{t.edcTableDesc}</p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Stage 4</div>
+            <h3 className="text-sm font-bold text-slate-900">{t.edcTableTitle}</h3>
+            <p className="mt-1 text-xs text-slate-600">{t.edcTableDesc}</p>
+          </div>
+
+          {/* Live Zero-Dependency CDISC SDTM IG v3.4 Mini Pinnacle 21 Badge */}
+          <button
+            type="button"
+            onClick={() => setShowSdtmRules((v) => !v)}
+            className={`rounded border px-3 py-1.5 text-left font-mono text-[11px] transition ${
+              sdtmValidation.allPassed
+                ? "border-slate-900 bg-white text-slate-900 hover:bg-slate-50"
+                : "border-red-600 bg-red-50/50 text-red-800 hover:bg-red-50"
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <span className="font-bold">
+                SDTM IG v3.4: {sdtmValidation.passedCount}/{sdtmValidation.totalRules}{" "}
+                {sdtmValidation.allPassed ? "PASS" : "CHECK"}
+              </span>
+              <span className="text-[10px] text-slate-500">
+                {showSdtmRules
+                  ? lang === "zh"
+                    ? "▲ 收合規則"
+                    : "▲ Hide rules"
+                  : lang === "zh"
+                  ? "▼ 檢核明細"
+                  : "▼ Inspect 12 rules"}
+              </span>
+            </div>
+            <div className="mt-0.5 text-[10px] text-slate-500">
+              CM (26 cols · {sdtmPackage.cm.length}) · SUPPCM ({sdtmPackage.suppcm.length}) · RELREC (
+              {sdtmPackage.relrec.length})
+            </div>
+          </button>
+        </div>
+
+        {showSdtmRules && (
+          <div className="mt-3 border border-slate-200 bg-white p-3.5 text-[11px]">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-2">
+              <span className="font-semibold text-slate-900">
+                {lang === "zh"
+                  ? "Mini Pinnacle 21 — CDISC SDTM IG v3.4 即時合規檢核（12 條零相依規則）"
+                  : "Mini Pinnacle 21 — Live CDISC SDTM IG v3.4 Conformance Diagnostics (12 Rules)"}
+              </span>
+              <span className="font-mono text-[10px] text-slate-500">
+                RFSTDTC: {sdtmPackage.rfstdtc || "N/A"} · CMENTPT Cutoff: {sdtmPackage.clinicalCutoff}
+              </span>
+            </div>
+            <div className="mt-2 grid gap-1.5 md:grid-cols-2">
+              {sdtmValidation.rules.map((rule) => (
+                <div
+                  key={rule.ruleId}
+                  className={`border px-2.5 py-1.5 ${
+                    rule.passed ? "border-slate-200 bg-white" : "border-red-300 bg-red-50/40"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono font-bold text-slate-900">
+                      {rule.ruleId} · {lang === "zh" ? rule.titleZh : rule.titleEn}
+                    </span>
+                    <span
+                      className={`font-mono text-[10px] font-bold ${
+                        rule.passed ? "text-slate-900" : "text-red-700"
+                      }`}
+                    >
+                      {rule.passed ? "PASS" : `FAIL (${rule.violations.length})`}
+                    </span>
+                  </div>
+                  {!rule.passed && (
+                    <ul className="mt-1 list-disc pl-4 font-mono text-[10px] text-red-700">
+                      {rule.violations.slice(0, 3).map((v, vi) => (
+                        <li key={vi}>{v}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {saeEvents.length > 0 && (
           <div className="mt-3 border-l-4 border-red-600 bg-red-50/70 px-3.5 py-2.5 text-xs text-red-900">
@@ -104,26 +195,47 @@ export const Stage4EdcReviewTable: React.FC<Props> = ({
               onClick={onExportEdcCsv}
               className="rounded bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
             >
-              {t.exportEdcCsv}
+              {lang === "zh" ? "SDTM CM (26 欄 CSV)" : "SDTM CM (26 cols CSV)"}
+            </button>
+            <button
+              type="button"
+              onClick={onExportSuppcmCsv}
+              className="rounded border border-slate-900 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900 hover:bg-slate-50"
+            >
+              SUPPCM CSV
+            </button>
+            <button
+              type="button"
+              onClick={onExportRelrecCsv}
+              className="rounded border border-slate-900 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900 hover:bg-slate-50"
+            >
+              RELREC CSV
+            </button>
+            <button
+              type="button"
+              onClick={onExportDatasetJson}
+              className="rounded border border-slate-900 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900 hover:bg-slate-50"
+            >
+              Dataset-JSON v1.1
             </button>
             <button
               type="button"
               onClick={onExportDrugMapCsv}
-              className="rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-400"
+              className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-400"
             >
               {t.exportMappingCsv}
             </button>
             <button
               type="button"
               onClick={onExportFhirJson}
-              className="rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-400"
+              className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-400"
             >
               {t.exportFhirJson}
             </button>
             <button
               type="button"
               onClick={onExportAuditJson}
-              className="rounded border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-400"
+              className="rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-400"
             >
               {t.exportAuditJson}
             </button>

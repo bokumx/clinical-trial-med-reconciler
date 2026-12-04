@@ -1,5 +1,6 @@
 /**
  * Atomic Hook 3: SMART on FHIR R4 OAuth 2.0 + PKCE Launch / Callback lifecycle hook.
+ * Supports BOTH EHR Launch (?iss=...&launch=...) AND Standalone Launch (?iss=...).
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -8,6 +9,7 @@ import {
   completeSmartOAuthAndFetch,
   detectSmartUrlMode,
   initiateSmartEhrLaunch,
+  initiateSmartStandaloneLaunch,
 } from "../engine/smartFhirClient";
 import { Lang } from "../i18n/translations";
 
@@ -22,7 +24,7 @@ export function useSmartFhirLaunch(
 
   useEffect(() => {
     const mode = detectSmartUrlMode();
-    if (mode === "launch") {
+    if (mode === "ehr-launch") {
       setSmartStatus(
         lang === "zh"
           ? "偵測到 SMART on FHIR EHR Launch，正在向授權伺服器進行 OAuth 2.0 PKCE 驗證..."
@@ -32,11 +34,22 @@ export function useSmartFhirLaunch(
         setSmartStatus(null);
         setSmartError(String(err?.message || err));
       });
+    } else if (mode === "standalone-launch") {
+      setSmartStatus(
+        lang === "zh"
+          ? "偵測到 SMART on FHIR Standalone Launch，正在向 FHIR 授權伺服器發起 launch/patient 驗證..."
+          : "SMART on FHIR Standalone Launch detected — redirecting with launch/patient scope..."
+      );
+      const iss = new URLSearchParams(window.location.search).get("iss") || undefined;
+      initiateSmartStandaloneLaunch(iss).catch((err) => {
+        setSmartStatus(null);
+        setSmartError(String(err?.message || err));
+      });
     } else if (mode === "callback") {
       setSmartStatus(
         lang === "zh"
-          ? "OAuth 2.0 授權成功，正在從實機 FHIR R4 伺服器拉取 Patient / MedicationRequest / MedicationAdministration / Encounter / Condition / Observation..."
-          : "OAuth 2.0 authorized — fetching live FHIR R4 Patient, MedicationRequest, MedicationAdministration, Encounter, Condition & Observation..."
+          ? "OAuth 2.0 授權成功，正在分頁拉取 FHIR R4 病患資源（含 MedicationStatement 與 DocumentReference）..."
+          : "OAuth 2.0 authorized — fetching paginated FHIR R4 resources (including MedicationStatement & DocumentReference)..."
       );
       completeSmartOAuthAndFetch()
         .then((res) => {

@@ -10,6 +10,10 @@ const CDISC_UNIT_CT_MAP: Record<string, string> = lexiconData.dose_unit.unit_ct_
 const CDISC_UNIT_CT_ALLOWED = new Set<string>(lexiconData.dose_unit.cdisc_unit_ct_allowed);
 const CDISC_FREQ_CT: Record<string, string> = lexiconData.frequency.cdisc_freq_ct;
 
+export const ALLOWED_CDISC_ROUTES: ReadonlySet<string> = new Set<string>(Object.values(CDISC_ROUTE_CT));
+export const ALLOWED_CDISC_UNITS: ReadonlySet<string> = CDISC_UNIT_CT_ALLOWED;
+export const ALLOWED_CDISC_FREQS: ReadonlySet<string> = new Set<string>(Object.values(CDISC_FREQ_CT));
+
 /** Map raw route to CDISC SDTM CMROUTE CT (PO -> ORAL, NG -> NASOGASTRIC). */
 export function toCdiscRoute(route: string): string {
   const up = (route || "").trim().toUpperCase();

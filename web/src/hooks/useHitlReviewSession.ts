@@ -13,14 +13,19 @@ import {
   ProposedEdcRow,
   RawOrderInput,
   ReconciliationResult,
+  SdtmPackage,
+  SdtmValidationReport,
   TrialProtocolConfig,
-  normalizeCdiscUnit,
-  parseDose,
+  buildDatasetJsonV11,
+  buildSdtmPackage,
   parseFrequency,
   parsePartialOrFullDate,
   sanitizeCmindcForExport,
+  serializeCmCsv,
+  serializeRelrecCsv,
+  serializeSuppcmCsv,
   toCdiscFreqCode,
-  toCdiscRoute,
+  validateSdtmPackage,
 } from "../domain";
 import { csvCell, downloadTextFile } from "../adapters";
 import { FeatureAttribution, LOCAL_MODEL_METADATA, predictConMedContext } from "../engine/localNlpModel";
@@ -182,12 +187,23 @@ export function useHitlReviewSession(params: {
   reconciliation: ReconciliationResult;
   clinicalNote: string;
   patientCode: string;
+  trialDay1: string;
   protocolConfig: TrialProtocolConfig;
   orders: RawOrderInput[];
   adtTransfers: AdtTransfer[];
   labsVitals: LabVitalRecord[];
 }) {
-  const { lang, reconciliation, clinicalNote, patientCode, protocolConfig, orders, adtTransfers, labsVitals } = params;
+  const {
+    lang,
+    reconciliation,
+    clinicalNote,
+    patientCode,
+    trialDay1,
+    protocolConfig,
+    orders,
+    adtTransfers,
+    labsVitals,
+  } = params;
   const [overrides, setOverrides] = useState<Record<string, HitlOverride>>({});
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>([]);
   const overridesRef = useRef(overrides);
@@ -356,48 +372,42 @@ export function useHitlReviewSession(params: {
     [addAudit, lang]
   );
 
-  const exportEdcCsv = useCallback(() => {
-    const header =
-      "STUDYID,DOMAIN,USUBJID,CMSEQ,CMTRT,CMDECOD,CMCLASCD,CMCLAS,CMDOSE,CMDOSU,CMDOSTXT,CMDOSFRQ,CMROUTE,CMINDC,CMLINK_CAT,CMSTDTC,CMENDTC,CMENRTPT,CMENTPT";
-    const validIsoDates = [
+  const sdtmPackage: SdtmPackage = useMemo(() => {
+    const extraIsoDates = [
       ...orders.map((o) => o.start_date),
-      ...enrichedEdcRows.flatMap((r) => [r.finalStart, r.finalEnd]),
       ...adtTransfers.flatMap((ev) => [ev.in_time.slice(0, 10), (ev.out_time || "").slice(0, 10)]),
       ...labsVitals.map((lv) => lv.date.slice(0, 10)),
-    ].filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
-    const clinicalCutoff =
-      validIsoDates.length > 0 ? validIsoDates.sort()[validIsoDates.length - 1] : new Date().toISOString().slice(0, 10);
-
-    const lines = enrichedEdcRows.map((r, i) => {
-      const pd = parseDose(r.finalDose);
-      const pf = parseFrequency(r.finalFreq);
-      const ctUnit = !pd.isRangeOrCombo ? normalizeCdiscUnit(pd.origUnit) : "";
-      const hasNumericCt = Boolean(!pd.isRangeOrCombo && pd.origValue !== null && ctUnit);
-      const cleanAtc = r.finalAtc && r.finalAtc !== "UNMAPPED" ? r.finalAtc : "";
-      return [
-        csvCell(protocolConfig.protocol_id || "STUDY-DEMO"),
-        csvCell("CM"),
-        csvCell(patientCode),
-        i + 1,
-        csvCell(r.cmtrt),
-        csvCell(r.finalCmdecod),
-        csvCell(cleanAtc),
-        csvCell(r.cmclas),
-        hasNumericCt ? pd.origValue : "",
-        csvCell(hasNumericCt ? ctUnit : ""),
-        csvCell(hasNumericCt ? "" : r.finalDose),
-        csvCell(toCdiscFreqCode(pf.base_code, pf.is_prn, pf.is_stat)),
-        csvCell(toCdiscRoute(r.finalRoute)),
-        csvCell(sanitizeCmindcForExport(r.finalIndication)),
-        csvCell(r.finalLinkage),
-        csvCell(r.finalStart),
-        csvCell(r.finalOngoing === "Y" ? "" : r.finalEnd),
-        csvCell(r.finalOngoing === "Y" ? "ONGOING" : ""),
-        csvCell(r.finalOngoing === "Y" ? clinicalCutoff : ""),
-      ].join(",");
+    ];
+    return buildSdtmPackage({
+      studyId: protocolConfig.protocol_id || "STUDY-DEMO",
+      usubjid: patientCode,
+      rfstdtc: trialDay1,
+      rows: enrichedEdcRows,
+      extraIsoDates,
     });
-    downloadTextFile(`${patientCode}_CDISC_SDTM_CM.csv`, [header, ...lines].join("\n"), "text/csv;charset=utf-8");
-  }, [adtTransfers, enrichedEdcRows, labsVitals, orders, patientCode, protocolConfig.protocol_id]);
+  }, [adtTransfers, enrichedEdcRows, labsVitals, orders, patientCode, protocolConfig.protocol_id, trialDay1]);
+
+  const sdtmValidation: SdtmValidationReport = useMemo(() => validateSdtmPackage(sdtmPackage), [sdtmPackage]);
+
+  const exportEdcCsv = useCallback(() => {
+    downloadTextFile(`${patientCode}_CDISC_SDTM_CM.csv`, serializeCmCsv(sdtmPackage), "text/csv;charset=utf-8");
+  }, [patientCode, sdtmPackage]);
+
+  const exportSuppcmCsv = useCallback(() => {
+    downloadTextFile(`${patientCode}_CDISC_SDTM_SUPPCM.csv`, serializeSuppcmCsv(sdtmPackage), "text/csv;charset=utf-8");
+  }, [patientCode, sdtmPackage]);
+
+  const exportRelrecCsv = useCallback(() => {
+    downloadTextFile(`${patientCode}_CDISC_SDTM_RELREC.csv`, serializeRelrecCsv(sdtmPackage), "text/csv;charset=utf-8");
+  }, [patientCode, sdtmPackage]);
+
+  const exportDatasetJson = useCallback(() => {
+    downloadTextFile(
+      `${patientCode}_CDISC_DatasetJSON_v1.1.json`,
+      JSON.stringify(buildDatasetJsonV11(sdtmPackage), null, 2),
+      "application/json;charset=utf-8"
+    );
+  }, [patientCode, sdtmPackage]);
 
   const exportDrugMapCsv = useCallback(() => {
     const header = "ORDER_ID,EDC_TRIAGE,ORIGINAL_HOSPITAL_NAME_CMTRT,STANDARDIZED_GENERIC_CMDECOD,WHO_ATC_CODE,CARE_SETTING";
@@ -480,12 +490,17 @@ export function useHitlReviewSession(params: {
     overrides,
     auditLogs,
     enrichedEdcRows,
+    sdtmPackage,
+    sdtmValidation,
     resetSession,
     revokeAllApprovals,
     handleApprove,
     handleToggleOngoing,
     commitRowEdit,
     exportEdcCsv,
+    exportSuppcmCsv,
+    exportRelrecCsv,
+    exportDatasetJson,
     exportDrugMapCsv,
     exportFhirJson,
     exportAuditJson,

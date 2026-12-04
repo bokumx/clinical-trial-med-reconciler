@@ -36,6 +36,7 @@ export const InteractiveWorkbench: React.FC<Props> = ({ lang }) => {
     reconciliation: workspace.reconciliation,
     clinicalNote: workspace.state.clinicalNote,
     patientCode: workspace.state.patientCode,
+    trialDay1: workspace.state.trialDay1,
     protocolConfig: workspace.state.protocolConfig,
     orders: workspace.state.orders,
     adtTransfers: workspace.state.adtTransfers,
@@ -104,10 +105,15 @@ export const InteractiveWorkbench: React.FC<Props> = ({ lang }) => {
           saeEvents={workspace.reconciliation.sae_hospitalization_events}
           enrichedEdcRows={hitl.enrichedEdcRows}
           auditLogs={hitl.auditLogs}
+          sdtmPackage={hitl.sdtmPackage}
+          sdtmValidation={hitl.sdtmValidation}
           onApprove={hitl.handleApprove}
           onToggleOngoing={hitl.handleToggleOngoing}
           onCommitEdit={hitl.commitRowEdit}
           onExportEdcCsv={hitl.exportEdcCsv}
+          onExportSuppcmCsv={hitl.exportSuppcmCsv}
+          onExportRelrecCsv={hitl.exportRelrecCsv}
+          onExportDatasetJson={hitl.exportDatasetJson}
           onExportDrugMapCsv={hitl.exportDrugMapCsv}
           onExportFhirJson={hitl.exportFhirJson}
           onExportAuditJson={hitl.exportAuditJson}
