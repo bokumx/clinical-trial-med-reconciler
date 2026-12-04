@@ -50,8 +50,9 @@ jobs:
           cache: "npm"
           cache-dependency-path: web/package-lock.json
 
-      - name: Install frontend dependencies & build
+      - name: Install frontend dependencies, run Vitest contracts & build
         working-directory: ./web
         run: |
           npm ci
+          npm test
           npm run build

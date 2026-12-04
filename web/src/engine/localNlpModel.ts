@@ -7,7 +7,10 @@
  */
 
 import modelBundleRaw from "../data/nlpModelWeights.json";
-import { AnomalyType } from "./reconciler";
+import { AnomalyType } from "../domain/types";
+import { scrubNegatedClauses } from "../domain/parsers/negex";
+
+export { scrubNegatedClauses };
 
 interface SerializedLinearModel {
   analyzer: string;
@@ -278,65 +281,7 @@ export interface NlpPrediction {
   evidenceScore: number;
 }
 
-/**
- * NegEx-style bilingual negation scrubber before bag-of-n-grams classification:
- * - Preserves pseudo-negations ('無效', '無改善', 'no improvement', 'without relief', 'not controlled')
- * - Terminates negation scope strictly at punctuation OR contrastive conjunctions ('but', 'however', '但', '惟', '卻', '而', '出現')
- *   so positive diagnoses after 'but'/'但'/'惟' are NEVER deleted!
- */
-export function scrubNegatedClauses(text: string): string {
-  // 1. Protect clinical pseudo-negations temporarily (synchronized 1:1 with ml_pipeline/train_small_nlp_model.py)
-  const pseudoMap: Array<[RegExp, string]> = [
-    [/無效/g, " __PSEUDO_INEFF__ "],
-    [/無明顯改善|無改善|無緩解|沒有改善/g, " __PSEUDO_NOIMP__ "],
-    [/無法控制/g, " __PSEUDO_UNCTRL__ "],
-    [/無法入睡/g, " __PSEUDO_NO_SLEEP__ "],
-    [/無法忍受/g, " __PSEUDO_UNBEAR__ "],
-    [/無力/g, " __PSEUDO_WEAK__ "],
-    [/\bno improvement\b/gi, " __PSEUDO_EN_NOIMP__ "],
-    [/\bwithout relief\b/gi, " __PSEUDO_EN_NOREL__ "],
-    [/\bnot controlled\b/gi, " __PSEUDO_EN_UNCTRL__ "],
-    [/\bgram[- ]negative\b/gi, " __PSEUDO_EN_GRAMNEG__ "],
-  ];
-  let out = text || "";
-  for (const [re, tok] of pseudoMap) {
-    out = out.replace(re, tok);
-  }
-
-  // 2. Postfix/prefix short clinical negation cues ('Fever (-)', 'HTN (-)', 'non-febrile', 'afebrile', 'X was ruled out')
-  out = out
-    .replace(/\b[a-z][a-z0-9/-]{1,20}\s*\(\s*-\s*\)/gi, " ")
-    .replace(/\bnon-[a-z][a-z-]{1,24}\b/gi, " ")
-    .replace(/\bafebrile\b/gi, " ")
-    .replace(/\b[a-z][a-z0-9-]{2,24}\s+(?:was|is|were)\s+ruled\s+out\b/gi, " ");
-
-  // 3. English NegEx: allows comma-separated ROS lists while stopping strictly at . ; contrastives or vitals
-  out = out.replace(
-    /(?:\bw\/o\b|\br\/o\b|\b(?:no history of|denies|denied|negative for|without evidence of|without|ruled out|no evidence of|no known|free of|no|not)\b)(?:(?:\s+|,\s*)(?!but\b|however\b|although\b|except\b|yet\b|though\b|developed\b|started\b|prescribed\b|requiring\b|confirmed\b|bt\s+\d|bp\s+\d)[^.;\n，。；、\s]+){1,10}/gi,
-    " "
-  );
-
-  // 4. Chinese NegEx: stop strictly at half-width/full-width punctuation, vitals, '因', or contrastive terminators
-  out = out.replace(
-    /(?:沒有|並無|未見|未有|不曾|否認|排除|無)(?:明顯)?(?:(?!但|惟|唯|卻|而|仍|因|出現|伴隨|合併|開立|給予|，|。|；|、|,|\.|;|:|\n|\s+(?:bp|bt)\s+\d).){1,14}/gi,
-    " "
-  );
-
-  // 5. Restore protected pseudo-negations
-  out = out
-    .replace(/__PSEUDO_INEFF__/g, "無效")
-    .replace(/__PSEUDO_NOIMP__/g, "無改善")
-    .replace(/__PSEUDO_UNCTRL__/g, "無法控制")
-    .replace(/__PSEUDO_NO_SLEEP__/g, "無法入睡")
-    .replace(/__PSEUDO_UNBEAR__/g, "無法忍受")
-    .replace(/__PSEUDO_WEAK__/g, "無力")
-    .replace(/__PSEUDO_EN_NOIMP__/g, "no improvement")
-    .replace(/__PSEUDO_EN_NOREL__/g, "without relief")
-    .replace(/__PSEUDO_EN_UNCTRL__/g, "not controlled")
-    .replace(/__PSEUDO_EN_GRAMNEG__/g, "gram negative");
-
-  return out.replace(/\s+/g, " ").trim();
-}
+// scrubNegatedClauses is imported & re-exported from ../domain/parsers/negex (shared/ SSOT).
 
 export function predictConMedContext(
   clinicalNote: string,
