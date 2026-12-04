@@ -1,0 +1,57 @@
+name: CI — SSOT, Unit Tests & Frontend Build
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Security & PhysioNet DUA check
+        run: |
+          if grep -rnE "(AIza[0-9A-Za-z\-_]{35}|sk-[a-zA-Z0-9]{20,})" web/src ml_pipeline shared scripts experiments; then
+            echo "ERROR: Potential API key detected!"
+            exit 1
+          fi
+          if find . -maxdepth 4 -not -path '*/node_modules/*' \( -name '*.zip' -o -name '*.csv.gz' -o -name 'CONCEPT*.csv' \) | grep -q .; then
+            echo "ERROR: Raw archive or PhysioNet/Athena data file detected!"
+            exit 1
+          fi
+          echo "Security & DUA scan passed."
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate shared/ SSOT (zero third-party dependencies)
+        run: python scripts/validate_shared_ssot.py
+
+      - name: Install Python test dependencies & run unit tests + ruff
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas scikit-learn pytest ruff
+          ruff check scripts/validate_shared_ssot.py ml_pipeline/drug_dictionary.py
+          python -m unittest ml_pipeline/test_engine.py -v
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install frontend dependencies & build
+        working-directory: ./web
+        run: |
+          npm ci
+          npm run build

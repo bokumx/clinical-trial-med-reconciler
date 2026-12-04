@@ -23,7 +23,7 @@ jobs:
 
       - name: Security & PhysioNet DUA check
         run: |
-          if grep -rnE "(AIza[0-9A-Za-z\-_]{35}|sk-[a-zA-Z0-9]{20,})" web/src ml_pipeline; then
+          if grep -rnE "(AIza[0-9A-Za-z\-_]{35}|sk-[a-zA-Z0-9]{20,})" web/src ml_pipeline shared scripts experiments; then
             echo "ERROR: Potential API key detected! Aborting deployment."
             exit 1
           fi
@@ -38,8 +38,9 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Python test dependencies & verify engine
+      - name: Validate shared/ SSOT & verify engine
         run: |
+          python scripts/validate_shared_ssot.py
           python -m pip install --upgrade pip
           pip install numpy pandas scikit-learn
           python -m unittest ml_pipeline/test_engine.py -v

@@ -1,0 +1,648 @@
+{
+  "schema_version": "1.0.0",
+  "suite_version": "1.0.0-pr1",
+  "description": "Cross-language golden contract test suite (Python <-> TypeScript SSOT). Seeded with 84 deterministic vectors in Phase 1 PR 1 and designed to expand to 150 vectors across Phase 1-2.",
+  "terminology_vectors": [
+    {
+      "id": "TERM-001",
+      "description": "Brand name preserves CMTRT and maps to ACETAMINOPHEN with RxCUI 161",
+      "input": { "raw_name": "Panadol 500mg Tab", "route": "PO" },
+      "expected": { "cmdecod": "ACETAMINOPHEN", "atc_code": "N02BE01", "rxcui": "161", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-002",
+      "description": "Traditional Chinese alias 普拿疼 maps to ACETAMINOPHEN",
+      "input": { "raw_name": "普拿疼 500mg 膜衣錠", "route": "PO" },
+      "expected": { "cmdecod": "ACETAMINOPHEN", "atc_code": "N02BE01", "rxcui": "161", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-003",
+      "description": "Taiwan hospital brand Scanol maps to ACETAMINOPHEN",
+      "input": { "raw_name": "Scanol 500mg Tab", "route": "PO" },
+      "expected": { "cmdecod": "ACETAMINOPHEN", "atc_code": "N02BE01", "rxcui": "161", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-004",
+      "description": "Amlodipine TC alias 脈優 maps with IN RxCUI 17767",
+      "input": { "raw_name": "脈優 5mg 錠劑", "route": "PO" },
+      "expected": { "cmdecod": "AMLODIPINE", "atc_code": "C08CA01", "rxcui": "17767", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-005",
+      "description": "Chlorpheniramine maps to exact IN RxCUI 2400 (never chlorine)",
+      "input": { "raw_name": "Chlorpheniramine 4mg Tab", "route": "PO" },
+      "expected": { "cmdecod": "CHLORPHENIRAMINE", "atc_code": "R06AB04", "rxcui": "2400", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-006",
+      "description": "New TC alias 捷賜瑞 maps to LISINOPRIL (RxCUI 29046)",
+      "input": { "raw_name": "捷賜瑞 10mg 錠", "route": "PO" },
+      "expected": { "cmdecod": "LISINOPRIL", "atc_code": "C09AA03", "rxcui": "29046", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-007",
+      "description": "New TC alias 疼始康定 maps to OXYCODONE (RxCUI 7804)",
+      "input": { "raw_name": "疼始康定 10mg 持續藥效錠", "route": "PO" },
+      "expected": { "cmdecod": "OXYCODONE", "atc_code": "N02AA05", "rxcui": "7804", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-008",
+      "description": "New TC alias 強體松 maps to PREDNISONE without colliding with PREDNISOLONE",
+      "input": { "raw_name": "強體松 5mg", "route": "PO" },
+      "expected": { "cmdecod": "PREDNISONE", "atc_code": "H02AB07", "rxcui": "8640", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-009",
+      "description": "Solo HCTZ/Hydrochlorothiazide is never blocked by combo guard",
+      "input": { "raw_name": "HCTZ 12.5mg Tab", "route": "PO" },
+      "expected": { "cmdecod": "HYDROCHLOROTHIAZIDE", "atc_code": "C03AA03", "rxcui": "5487", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-010",
+      "description": "Solo TC alias 雙氫克尿塞 maps to HYDROCHLOROTHIAZIDE",
+      "input": { "raw_name": "雙氫克尿塞 25mg", "route": "PO" },
+      "expected": { "cmdecod": "HYDROCHLOROTHIAZIDE", "atc_code": "C03AA03", "rxcui": "5487", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-011",
+      "description": "5-ASA (Mesalamine) must never miscode as ASPIRIN",
+      "input": { "raw_name": "5-ASA 500mg Tab", "route": "PO" },
+      "expected": { "atc_code": "UNMAPPED", "rxcui": null, "is_mapped": false, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-012",
+      "description": "Standalone ASA 100mg maps to ASPIRIN (RxCUI 1191)",
+      "input": { "raw_name": "ASA 100mg Tab", "route": "PO" },
+      "expected": { "cmdecod": "ASPIRIN", "atc_code": "B01AC06", "rxcui": "1191", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-013",
+      "description": "Levetiracetam must never substring-match ACETAMINOPHEN",
+      "input": { "raw_name": "Levetiracetam 500mg Tab", "route": "PO" },
+      "expected": { "atc_code": "UNMAPPED", "rxcui": null, "is_mapped": false, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-014",
+      "description": "Keto cream 2% must never miscode as KETOROLAC",
+      "input": { "raw_name": "Keto cream 2%", "route": "TOP" },
+      "expected": { "atc_code": "UNMAPPED", "rxcui": null, "is_mapped": false, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-015",
+      "description": "Mapped combo with inline strength Oxycodone 5mg / Acetaminophen 325mg maps to MIN RxCUI 214183",
+      "input": { "raw_name": "Oxycodone 5mg / Acetaminophen 325mg", "route": "PO" },
+      "expected": { "cmdecod": "OXYCODONE / ACETAMINOPHEN", "atc_code": "N02AJ17", "rxcui": "214183", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-016",
+      "description": "Mapped combo Exforge maps to AMLODIPINE / VALSARTAN (RxCUI 729455)",
+      "input": { "raw_name": "Exforge 5/80mg Tab", "route": "PO" },
+      "expected": { "cmdecod": "AMLODIPINE / VALSARTAN", "atc_code": "C09DB01", "rxcui": "729455", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-017",
+      "description": "Unmapped fixed-dose combo Losartan/HCTZ stays UNMAPPED",
+      "input": { "raw_name": "Losartan/HCTZ 50/12.5mg", "route": "PO" },
+      "expected": { "atc_code": "UNMAPPED", "rxcui": null, "is_mapped": false, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-018",
+      "description": "Unmapped Taiwan fixed-dose brand 脂脈優 stays UNMAPPED",
+      "input": { "raw_name": "脂脈優 5/10mg", "route": "PO" },
+      "expected": { "atc_code": "UNMAPPED", "rxcui": null, "is_mapped": false, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-019",
+      "description": "Taiwan OTC multi-ingredient guardrail: 普拿疼伏冒加強錠 must stay UNMAPPED (never drop decongestant/antihistamine)",
+      "input": { "raw_name": "普拿疼伏冒加強錠", "route": "PO" },
+      "expected": { "atc_code": "UNMAPPED", "rxcui": null, "is_mapped": false, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-020",
+      "description": "Taiwan OTC multi-ingredient guardrail: 斯斯感冒膠囊 stays UNMAPPED",
+      "input": { "raw_name": "斯斯感冒膠囊", "route": "PO" },
+      "expected": { "atc_code": "UNMAPPED", "rxcui": null, "is_mapped": false, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-021",
+      "description": "Taiwan OTC multi-ingredient guardrail: Panadol Extra (Acetaminophen + Caffeine) stays UNMAPPED",
+      "input": { "raw_name": "Panadol Extra 500mg/65mg Tab", "route": "PO" },
+      "expected": { "atc_code": "UNMAPPED", "rxcui": null, "is_mapped": false, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-022",
+      "description": "Route-aware Dexamethasone eye drops refines ATC to S01BA01",
+      "input": { "raw_name": "Dexamethasone eye drops 0.1%", "route": "OPHTH" },
+      "expected": { "cmdecod": "DEXAMETHASONE", "atc_code": "S01BA01", "rxcui": "3264", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-023",
+      "description": "Dexamethasone Oral Drops stays systemic H02AB02 (not ophthalmic)",
+      "input": { "raw_name": "Dexamethasone Oral Drops 0.5mg/mL", "route": "PO" },
+      "expected": { "cmdecod": "DEXAMETHASONE", "atc_code": "H02AB02", "rxcui": "3264", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-024",
+      "description": "Topical Ketoconazole 2% Shampoo refines ATC to D01AC08 (non-systemic)",
+      "input": { "raw_name": "Ketoconazole 2% Shampoo", "route": "TOP" },
+      "expected": { "cmdecod": "KETOCONAZOLE", "atc_code": "D01AC08", "rxcui": "6135", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-025",
+      "description": "IV admixture in 0.9% Sodium Chloride preserves active VANCOMYCIN (never deleted as diluent)",
+      "input": { "raw_name": "Vancomycin 1g in 0.9% Sodium Chloride 200 mL IVPB", "route": "IV" },
+      "expected": { "cmdecod": "VANCOMYCIN", "atc_code": "J01XA01", "rxcui": "11124", "is_mapped": true, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-026",
+      "description": "Standalone small-volume saline flush is excluded as non-ConMed",
+      "input": { "raw_name": "0.9% Sodium Chloride Flush (10 mL)", "route": "IV" },
+      "expected": { "cmdecod": "SODIUM CHLORIDE 0.9% (FLUSH / DILUENT)", "atc_code": "B05BB01", "rxcui": null, "is_mapped": true, "is_non_conmed": true }
+    },
+    {
+      "id": "TERM-027",
+      "description": "Large-volume >=500 mL saline resuscitation fluid is retained (NOT excluded as flush)",
+      "input": { "raw_name": "0.9% Sodium Chloride 1000 mL IV", "route": "IV" },
+      "expected": { "atc_code": "UNMAPPED", "rxcui": null, "is_mapped": false, "is_non_conmed": false }
+    },
+    {
+      "id": "TERM-028",
+      "description": "Protocol Investigational Product excluded from CM (logged in EX)",
+      "input": { "raw_name": "Study Drug IP-2026 100mg IV", "route": "IV" },
+      "expected": { "cmdecod": "INVESTIGATIONAL PRODUCT (STUDY DRUG)", "atc_code": "STUDY-IP", "rxcui": null, "is_mapped": true, "is_non_conmed": true }
+    }
+  ],
+  "dose_parser_vectors": [
+    {
+      "id": "DOSE-001",
+      "input": "500 mg",
+      "expected": { "value": 500.0, "unit": "mg", "orig_value": 500.0, "orig_unit": "mg", "is_range_or_combo": false }
+    },
+    {
+      "id": "DOSE-002",
+      "input": "1,000 mg",
+      "expected": { "value": 1000.0, "unit": "mg", "orig_value": 1000.0, "orig_unit": "mg", "is_range_or_combo": false }
+    },
+    {
+      "id": "DOSE-003",
+      "input": ".5 mg",
+      "expected": { "value": 0.5, "unit": "mg", "orig_value": 0.5, "orig_unit": "mg", "is_range_or_combo": false }
+    },
+    {
+      "id": "DOSE-004",
+      "input": "1 g",
+      "expected": { "value": 1000.0, "unit": "mg", "orig_value": 1.0, "orig_unit": "g", "is_range_or_combo": false }
+    },
+    {
+      "id": "DOSE-005",
+      "input": "50 mcg",
+      "expected": { "value": 0.05, "unit": "mg", "orig_value": 50.0, "orig_unit": "ug", "is_range_or_combo": false }
+    },
+    {
+      "id": "DOSE-006",
+      "input": "50 µg",
+      "expected": { "value": 0.05, "unit": "mg", "orig_value": 50.0, "orig_unit": "ug", "is_range_or_combo": false }
+    },
+    {
+      "id": "DOSE-007",
+      "input": "50 μg",
+      "expected": { "value": 0.05, "unit": "mg", "orig_value": 50.0, "orig_unit": "ug", "is_range_or_combo": false }
+    },
+    {
+      "id": "DOSE-008",
+      "input": "1/2 tab",
+      "expected": { "value": 0.5, "unit": "tab", "orig_value": 0.5, "orig_unit": "tab", "is_range_or_combo": false }
+    },
+    {
+      "id": "DOSE-009",
+      "input": "1/2 顆",
+      "expected": { "value": 0.5, "unit": "顆", "orig_value": 0.5, "orig_unit": "顆", "is_range_or_combo": false }
+    },
+    {
+      "id": "DOSE-010",
+      "input": "1/2 tablets",
+      "expected": { "value": 0.5, "unit": "tab", "orig_value": 0.5, "orig_unit": "tab", "is_range_or_combo": false }
+    },
+    {
+      "id": "DOSE-011",
+      "input": "5-10 mg",
+      "expected": { "value": 10.0, "unit": "mg", "orig_value": 10.0, "orig_unit": "mg", "is_range_or_combo": true }
+    },
+    {
+      "id": "DOSE-012",
+      "input": "5 to 10 mg",
+      "expected": { "value": 10.0, "unit": "mg", "orig_value": 10.0, "orig_unit": "mg", "is_range_or_combo": true }
+    },
+    {
+      "id": "DOSE-013",
+      "input": "5～10 mg",
+      "expected": { "value": 10.0, "unit": "mg", "orig_value": 10.0, "orig_unit": "mg", "is_range_or_combo": true }
+    },
+    {
+      "id": "DOSE-014",
+      "input": "500/125 mg",
+      "expected": { "value": 500.0, "unit": "mg", "orig_value": 500.0, "orig_unit": "mg", "is_range_or_combo": true }
+    },
+    {
+      "id": "DOSE-015",
+      "input": "875 mg/125 mg",
+      "expected": { "value": 875.0, "unit": "mg", "orig_value": 875.0, "orig_unit": "mg", "is_range_or_combo": true }
+    },
+    {
+      "id": "DOSE-016",
+      "input": "1 g/100 mL",
+      "expected": { "value": 1000.0, "unit": "mg/100ml", "orig_value": 1.0, "orig_unit": "g/100ml", "is_range_or_combo": false }
+    }
+  ],
+  "frequency_parser_vectors": [
+    {
+      "id": "FREQ-001",
+      "input": "QD",
+      "expected": { "base_code": "QD", "daily_multiplier": 1.0, "is_prn": false, "is_stat": false }
+    },
+    {
+      "id": "FREQ-002",
+      "input": "Q2H",
+      "expected": { "base_code": "Q2H", "daily_multiplier": 12.0, "is_prn": false, "is_stat": false }
+    },
+    {
+      "id": "FREQ-003",
+      "input": "Q48H",
+      "expected": { "base_code": "Q48H", "daily_multiplier": 0.5, "is_prn": false, "is_stat": false }
+    },
+    {
+      "id": "FREQ-004",
+      "input": "Q4-6H PRN",
+      "expected": { "base_code": "Q4H", "daily_multiplier": 6.0, "is_prn": true, "is_stat": false }
+    },
+    {
+      "id": "FREQ-005",
+      "input": "Q6H X14 DAYS",
+      "expected": { "base_code": "Q6H", "daily_multiplier": 4.0, "is_prn": false, "is_stat": false }
+    },
+    {
+      "id": "FREQ-006",
+      "input": "STAT X1",
+      "expected": { "base_code": "STAT", "daily_multiplier": 1.0, "is_prn": false, "is_stat": true }
+    },
+    {
+      "id": "FREQ-007",
+      "input": "AC+HS",
+      "expected": { "base_code": "QID", "daily_multiplier": 4.0, "is_prn": false, "is_stat": false }
+    },
+    {
+      "id": "FREQ-008",
+      "input": "QIDAC",
+      "expected": { "base_code": "QID", "daily_multiplier": 4.0, "is_prn": false, "is_stat": false }
+    },
+    {
+      "id": "FREQ-009",
+      "input": "ONCE DAILY",
+      "expected": { "base_code": "QD", "daily_multiplier": 1.0, "is_prn": false, "is_stat": false }
+    },
+    {
+      "id": "FREQ-010",
+      "input": "ONCE WEEKLY",
+      "expected": { "base_code": "QW", "daily_multiplier": 0.1429, "is_prn": false, "is_stat": false }
+    },
+    {
+      "id": "FREQ-011",
+      "input": "TWICE DAILY",
+      "expected": { "base_code": "BID", "daily_multiplier": 2.0, "is_prn": false, "is_stat": false }
+    },
+    {
+      "id": "FREQ-012",
+      "input": "STAT THEN Q8H",
+      "expected": { "base_code": "Q8H", "daily_multiplier": 3.0, "is_prn": false, "is_stat": false }
+    },
+    {
+      "id": "FREQ-013",
+      "input": "1 DROP OD Q4H",
+      "expected": { "base_code": "Q4H", "daily_multiplier": 6.0, "is_prn": false, "is_stat": false }
+    },
+    {
+      "id": "FREQ-014",
+      "input": "ASDIR",
+      "expected": { "base_code": "UNKNOWN", "daily_multiplier": null, "is_prn": false, "is_stat": false }
+    }
+  ],
+  "date_parser_vectors": [
+    {
+      "id": "DATE-001",
+      "input": "2026-03-15",
+      "expected": { "iso_display": "2026-03-15", "sort_date": "2026-03-15", "is_partial": false, "valid": true }
+    },
+    {
+      "id": "DATE-002",
+      "input": "2026/3/1",
+      "expected": { "iso_display": "2026-03-01", "sort_date": "2026-03-01", "is_partial": false, "valid": true }
+    },
+    {
+      "id": "DATE-003",
+      "input": "115/03/01",
+      "expected": { "iso_display": "2026-03-01", "sort_date": "2026-03-01", "is_partial": false, "valid": true }
+    },
+    {
+      "id": "DATE-004",
+      "input": "115-03-15",
+      "expected": { "iso_display": "2026-03-15", "sort_date": "2026-03-15", "is_partial": false, "valid": true }
+    },
+    {
+      "id": "DATE-005",
+      "input": "2026-03",
+      "expected": { "iso_display": "2026-03", "sort_date": "2026-03-01", "is_partial": true, "valid": true }
+    },
+    {
+      "id": "DATE-006",
+      "input": "2026",
+      "expected": { "iso_display": "2026", "sort_date": "2026-01-01", "is_partial": true, "valid": true }
+    },
+    {
+      "id": "DATE-007",
+      "input": "2026-UNK-UNK",
+      "expected": { "iso_display": "2026", "sort_date": "2026-01-01", "is_partial": true, "valid": true }
+    },
+    {
+      "id": "DATE-008",
+      "input": "2026-02-30",
+      "expected": { "valid": false }
+    }
+  ],
+  "negex_vectors": [
+    {
+      "id": "NEG-001",
+      "input": "Patient denies fever but has severe hypertension BP 180/110 requiring Amlodipine.",
+      "expected": { "must_contain": ["hypertension"], "must_not_contain": ["fever"] }
+    },
+    {
+      "id": "NEG-002",
+      "input": "病患無胸痛但出現嚴重發燒 39.2 度併畏寒，給予普拿疼。",
+      "expected": { "must_contain": ["發燒"], "must_not_contain": ["胸痛"] }
+    },
+    {
+      "id": "NEG-003",
+      "input": "無效控制之高血壓，收縮壓 175 mmHg。",
+      "expected": { "must_contain": ["高血壓", "無效"], "must_not_contain": [] }
+    },
+    {
+      "id": "NEG-004",
+      "input": "沒有高血壓也沒有發燒。",
+      "expected": { "must_contain": [], "must_not_contain": ["高血壓", "發燒"] }
+    },
+    {
+      "id": "NEG-005",
+      "input": "Denies fever, nausea, vomiting, or rash. Presents with severe hypertension.",
+      "expected": { "must_contain": ["hypertension"], "must_not_contain": ["fever", "nausea", "vomiting", "rash"] }
+    },
+    {
+      "id": "NEG-006",
+      "input": "Fever (-), Rash (-); active UTI requiring antibiotic.",
+      "expected": { "must_contain": ["uti"], "must_not_contain": ["fever", "rash"] }
+    },
+    {
+      "id": "NEG-007",
+      "input": "無胸痛 BP 180/110 調升劑量",
+      "expected": { "must_contain": ["180/110"], "must_not_contain": ["胸痛"] }
+    },
+    {
+      "id": "NEG-008",
+      "input": "病患住院無法入睡，開立安眠藥。",
+      "expected": { "must_contain": ["無法入睡"], "must_not_contain": [] }
+    }
+  ],
+  "reconciliation_vectors": [
+    {
+      "id": "REC-001",
+      "description": "ER to Ward cross-brand duplicate (Panadol -> Scanol) merges without inpatient carry-over",
+      "trial_day1": "2026-03-01",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "O1", "drug_name_raw": "Panadol 500mg Tab", "dose": "500 mg", "frequency": "QID", "route": "PO", "start_date": "2026-03-14", "days_supply": 3, "care_setting": "ER" },
+        { "order_id": "O2", "drug_name_raw": "Scanol 500mg Tab", "dose": "500 mg", "frequency": "QID", "route": "PO", "start_date": "2026-03-15", "days_supply": 5, "care_setting": "WARD" }
+      ],
+      "expected": {
+        "anomaly_types": ["ER_TO_WARD_DUPLICATE"],
+        "cross_brand_caught": [true],
+        "edc_count": 1,
+        "edc_segments": [{ "cmdecod": "ACETAMINOPHEN", "cmstdtc": "2026-03-14", "cmendtc": "2026-03-19", "leftover_days": 0 }]
+      }
+    },
+    {
+      "id": "REC-002",
+      "description": "Ward to ICU transfer duplicate merges with 0 inpatient carry-over",
+      "trial_day1": "2026-03-01",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "O1", "drug_name_raw": "Concor 5mg Tab", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-03-10", "days_supply": 5, "care_setting": "WARD", "prescriber_dept": "Ward 6C" },
+        { "order_id": "O2", "drug_name_raw": "Bisoprolol 5mg Tab", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-03-12", "days_supply": 5, "care_setting": "ICU", "prescriber_dept": "CCU" }
+      ],
+      "expected": {
+        "anomaly_types": ["ER_TO_WARD_DUPLICATE"],
+        "edc_count": 1,
+        "edc_segments": [{ "cmdecod": "BISOPROLOL", "cmstdtc": "2026-03-10", "cmendtc": "2026-03-16", "leftover_days": 0 }]
+      }
+    },
+    {
+      "id": "REC-003",
+      "description": "Route transition IV -> PO triggers DOSE_TITRATION split",
+      "trial_day1": "2026-03-01",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "O1", "drug_name_raw": "Cravit 500mg Inj", "dose": "500 mg", "frequency": "QD", "route": "IV", "start_date": "2026-03-10", "days_supply": 5, "care_setting": "ER" },
+        { "order_id": "O2", "drug_name_raw": "Cravit 500mg Tab", "dose": "500 mg", "frequency": "QD", "route": "PO", "start_date": "2026-03-12", "days_supply": 5, "care_setting": "WARD" }
+      ],
+      "expected": {
+        "anomaly_types": ["DOSE_TITRATION"],
+        "edc_count": 2,
+        "edc_segments": [
+          { "cmdecod": "LEVOFLOXACIN", "cmroute": "IV", "cmstdtc": "2026-03-10", "cmendtc": "2026-03-11" },
+          { "cmdecod": "LEVOFLOXACIN", "cmroute": "PO", "cmstdtc": "2026-03-12", "cmendtc": "2026-03-16" }
+        ]
+      }
+    },
+    {
+      "id": "REC-004",
+      "description": "Formal PO != NG separation: PO -> NG transition splits into distinct ORAL and NASOGASTRIC EDC segments",
+      "phase_gate": "pr2_po_ng_split",
+      "trial_day1": "2026-03-01",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "O1", "drug_name_raw": "Norvasc 5mg Tab", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-03-10", "days_supply": 5, "care_setting": "WARD" },
+        { "order_id": "O2", "drug_name_raw": "Norvasc 5mg Tab", "dose": "5 mg", "frequency": "QD", "route": "NG", "start_date": "2026-03-12", "days_supply": 5, "care_setting": "ICU" }
+      ],
+      "expected": {
+        "anomaly_types": ["DOSE_TITRATION"],
+        "edc_count": 2,
+        "edc_segments": [
+          { "cmdecod": "AMLODIPINE", "cmroute": "PO", "cmstdtc": "2026-03-10", "cmendtc": "2026-03-11" },
+          { "cmdecod": "AMLODIPINE", "cmroute": "NG", "cmstdtc": "2026-03-12", "cmendtc": "2026-03-16" }
+        ]
+      }
+    },
+    {
+      "id": "REC-005",
+      "description": "Dose titration 5mg -> 10mg auto-truncates prior segment to day before new start",
+      "trial_day1": "2026-03-01",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "O1", "drug_name_raw": "Norvasc 5mg Tab", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-02-25", "days_supply": 28, "care_setting": "OPD" },
+        { "order_id": "O2", "drug_name_raw": "Norvasc 10mg Tab", "dose": "10 mg", "frequency": "QD", "route": "PO", "start_date": "2026-03-11", "days_supply": 28, "care_setting": "OPD" }
+      ],
+      "expected": {
+        "anomaly_types": ["DOSE_TITRATION"],
+        "edc_count": 2,
+        "edc_segments": [
+          { "cmdecod": "AMLODIPINE", "cmstdtc": "2026-02-25", "cmendtc": "2026-03-10" },
+          { "cmdecod": "AMLODIPINE", "cmstdtc": "2026-03-11", "cmendtc": "2026-04-07" }
+        ]
+      }
+    },
+    {
+      "id": "REC-006",
+      "description": "OPD early refill leftover carry-over (non-leap Feb 2026: 28d + 28d -> Mar 28)",
+      "trial_day1": "2026-02-15",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "O1", "drug_name_raw": "Norvasc 5mg Tab", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-02-01", "days_supply": 28, "care_setting": "OPD" },
+        { "order_id": "O2", "drug_name_raw": "Norvasc 5mg Tab", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-02-22", "days_supply": 28, "care_setting": "OPD" }
+      ],
+      "expected": {
+        "anomaly_types": ["EARLY_REFILL_LEFTOVER"],
+        "edc_count": 1,
+        "edc_segments": [{ "cmdecod": "AMLODIPINE", "cmstdtc": "2026-02-01", "cmendtc": "2026-03-28", "leftover_days": 7 }]
+      }
+    },
+    {
+      "id": "REC-007",
+      "description": "Multi-refill net stockpiling without double-counting (84d supply / 63d span -> 21d net leftover)",
+      "trial_day1": "2026-01-15",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "O1", "drug_name_raw": "Norvasc 5mg", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-01-01", "days_supply": 28, "care_setting": "OPD" },
+        { "order_id": "O2", "drug_name_raw": "Norvasc 5mg", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-01-20", "days_supply": 28, "care_setting": "OPD" },
+        { "order_id": "O3", "drug_name_raw": "Norvasc 5mg", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-02-05", "days_supply": 28, "care_setting": "OPD" }
+      ],
+      "expected": {
+        "anomaly_types": ["EARLY_REFILL_LEFTOVER", "EARLY_REFILL_LEFTOVER"],
+        "edc_count": 1,
+        "edc_segments": [{ "cmdecod": "AMLODIPINE", "cmstdtc": "2026-01-01", "cmendtc": "2026-03-25", "leftover_days": 21 }]
+      }
+    },
+    {
+      "id": "REC-008",
+      "description": "Rule 5 contained shorter OPD refill computes exact union MPR=1.25 and leftover=7",
+      "trial_day1": "2026-01-10",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "M1", "drug_name_raw": "Norvasc 5mg", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-01-01", "days_supply": 28, "care_setting": "OPD" },
+        { "order_id": "M2", "drug_name_raw": "Norvasc 5mg", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-01-15", "days_supply": 7, "care_setting": "OPD" }
+      ],
+      "expected": {
+        "anomaly_types": ["EARLY_REFILL_LEFTOVER"],
+        "mpr": [1.25],
+        "edc_count": 1,
+        "edc_segments": [{ "cmdecod": "AMLODIPINE", "cmstdtc": "2026-01-01", "cmendtc": "2026-02-04", "leftover_days": 7 }]
+      }
+    },
+    {
+      "id": "REC-009",
+      "description": "0-day gap continuous OPD refill merges cleanly with 0 anomalies",
+      "trial_day1": "2026-03-01",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "L1", "drug_name_raw": "Lipitor 20mg Tab", "dose": "20 mg", "frequency": "QD", "route": "PO", "start_date": "2026-02-05", "days_supply": 28, "care_setting": "OPD" },
+        { "order_id": "L2", "drug_name_raw": "Lipitor 20mg Tab", "dose": "20 mg", "frequency": "QD", "route": "PO", "start_date": "2026-03-05", "days_supply": 28, "care_setting": "OPD" }
+      ],
+      "expected": {
+        "anomaly_types": [],
+        "edc_count": 1,
+        "edc_segments": [{ "cmdecod": "ATORVASTATIN", "cmstdtc": "2026-02-05", "cmendtc": "2026-04-01", "leftover_days": 0 }]
+      }
+    },
+    {
+      "id": "REC-010",
+      "description": "Rule 3 short <=3d inpatient IV bridge inside 10d PO preserves resuming PO tail (3 segments)",
+      "trial_day1": "2026-03-01",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "P1", "drug_name_raw": "Pantoprazole 40mg Tab", "dose": "40 mg", "frequency": "QD", "route": "PO", "start_date": "2026-03-01", "days_supply": 10, "care_setting": "WARD" },
+        { "order_id": "P2", "drug_name_raw": "Pantoprazole 40mg Inj", "dose": "40 mg", "frequency": "QD", "route": "IV", "start_date": "2026-03-03", "days_supply": 1, "care_setting": "WARD" }
+      ],
+      "expected": {
+        "anomaly_types": ["DOSE_TITRATION"],
+        "edc_count": 3,
+        "edc_segments": [
+          { "cmroute": "PO", "cmstdtc": "2026-03-01", "cmendtc": "2026-03-02" },
+          { "cmroute": "IV", "cmstdtc": "2026-03-03", "cmendtc": "2026-03-03" },
+          { "cmroute": "PO", "cmstdtc": "2026-03-04", "cmendtc": "2026-03-10" }
+        ]
+      }
+    },
+    {
+      "id": "REC-011",
+      "description": "PRN order does not shadow subsequent scheduled OPD early refill",
+      "trial_day1": "2026-01-10",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "O1", "drug_name_raw": "Norvasc 5mg Tab", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-01-01", "days_supply": 28, "care_setting": "OPD" },
+        { "order_id": "O2", "drug_name_raw": "Norvasc 5mg Tab", "dose": "5 mg", "frequency": "PRN", "route": "PO", "start_date": "2026-01-05", "days_supply": 3, "care_setting": "OPD" },
+        { "order_id": "O3", "drug_name_raw": "Norvasc 5mg Tab", "dose": "5 mg", "frequency": "QD", "route": "PO", "start_date": "2026-01-20", "days_supply": 28, "care_setting": "OPD" }
+      ],
+      "expected": {
+        "anomaly_types": ["PRN_STAT_CONTEXTUAL", "EARLY_REFILL_LEFTOVER"],
+        "edc_count": 2
+      }
+    },
+    {
+      "id": "REC-012",
+      "description": "STAT IV + scheduled PO same day yields PRN_STAT_CONTEXTUAL with 0 leftover and 2 EDC rows",
+      "trial_day1": "2026-03-10",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "O1", "drug_name_raw": "Keto 30mg/mL Inj", "dose": "30 mg", "frequency": "STAT", "route": "IV", "start_date": "2026-03-12", "days_supply": 1, "care_setting": "ER" },
+        { "order_id": "O2", "drug_name_raw": "Ketorolac 10mg Tab", "dose": "10 mg", "frequency": "TID", "route": "PO", "start_date": "2026-03-12", "days_supply": 3, "care_setting": "ER" }
+      ],
+      "expected": {
+        "anomaly_types": ["PRN_STAT_CONTEXTUAL"],
+        "edc_count": 2
+      }
+    },
+    {
+      "id": "REC-013",
+      "description": "OPD -> WARD overlap never triggers outpatient carry-over and preserves empty route",
+      "trial_day1": "2026-03-01",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "O1", "drug_name_raw": "Norvasc 5mg", "dose": "5 mg", "frequency": "QD", "route": "", "start_date": "2026-03-01", "days_supply": 28, "care_setting": "OPD", "prescriber_dept": "Cardiology OPD" },
+        { "order_id": "O2", "drug_name_raw": "Norvasc 5mg", "dose": "5 mg", "frequency": "QD", "route": "", "start_date": "2026-03-10", "days_supply": 5, "care_setting": "WARD", "prescriber_dept": "Med Ward 5A" }
+      ],
+      "expected": {
+        "anomaly_types": ["DUPLICATE_ORDER"],
+        "edc_count": 1,
+        "edc_segments": [{ "cmdecod": "AMLODIPINE", "cmroute": "", "leftover_days": 0 }]
+      }
+    },
+    {
+      "id": "REC-014",
+      "description": "eMAR contradiction guard: when prev.last_admin >= curr.first_admin, engine MUST NOT silently merge as verified transfer duplicate",
+      "phase_gate": "pr3_python_emar_parity",
+      "trial_day1": "2026-03-01",
+      "carryover_mode": "carryover",
+      "orders": [
+        { "order_id": "E1", "drug_name_raw": "Panadol 500mg Tab", "dose": "500 mg", "frequency": "QID", "route": "PO", "start_date": "2026-03-14", "days_supply": 3, "care_setting": "ER" },
+        { "order_id": "E2", "drug_name_raw": "Scanol 500mg Tab", "dose": "500 mg", "frequency": "QID", "route": "PO", "start_date": "2026-03-15", "days_supply": 5, "care_setting": "WARD" }
+      ],
+      "ehr_context": {
+        "emar_records": [
+          { "order_id": "E1", "first_admin": "2026-03-14T10:00", "last_admin": "2026-03-15T18:00", "doses_given": 5, "status": "ACTIVE", "note_zh": "急診未停藥持續給藥" },
+          { "order_id": "E2", "first_admin": "2026-03-15T12:00", "last_admin": "2026-03-19T12:00", "doses_given": 12, "status": "ACTIVE", "note_zh": "病房同時開立並給藥" }
+        ]
+      },
+      "expected": {
+        "emar_contradicted": true,
+        "must_not_claim_emar_verified": true,
+        "edc_count": 2
+      }
+    }
+  ]
+}

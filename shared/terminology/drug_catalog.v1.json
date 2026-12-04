@@ -1,0 +1,1423 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_stats": {
+    "total_entries": 79,
+    "active_conmed_families": 77,
+    "non_conmed_exclusions": 2,
+    "rxcui_source": "NLM RxNorm RxNav REST API (exact IN/MIN concept verification)"
+  },
+  "entries": [
+    {
+      "cmdecod": "ACETAMINOPHEN",
+      "atc_code": "N02BE01",
+      "rxcui": "161",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "acetaminophen",
+      "atc_class": "Anilides (Analgesics & Antipyretics)",
+      "atc_class_zh": "解熱鎮痛劑",
+      "default_indication": "Fever / Pain",
+      "is_non_conmed": false,
+      "aliases": [
+        "panadol",
+        "scanol",
+        "tinten",
+        "depyretin",
+        "acetaminophen",
+        "paracetamol",
+        "paramol",
+        "普拿疼",
+        "力停疼",
+        "乙醯胺酚",
+        "退燒止痛錠"
+      ]
+    },
+    {
+      "cmdecod": "AMLODIPINE",
+      "atc_code": "C08CA01",
+      "rxcui": "17767",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "amlodipine",
+      "atc_class": "Dihydropyridine Derivatives (Antihypertensives)",
+      "atc_class_zh": "鈣離子通道阻斷劑（降壓藥）",
+      "default_indication": "Hypertension",
+      "is_non_conmed": false,
+      "aliases": [
+        "norvasc",
+        "amlodipine",
+        "amlo",
+        "amlobest",
+        "脈優",
+        "安壓得穩",
+        "壓血泰"
+      ]
+    },
+    {
+      "cmdecod": "LOSARTAN",
+      "atc_code": "C09CA01",
+      "rxcui": "52175",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "losartan",
+      "atc_class": "Angiotensin II Receptor Blockers (ARBs)",
+      "atc_class_zh": "血管收縮素受體阻斷劑（降壓藥）",
+      "default_indication": "Hypertension",
+      "is_non_conmed": false,
+      "aliases": [
+        "cozaar",
+        "losartan",
+        "losar",
+        "可悅您"
+      ]
+    },
+    {
+      "cmdecod": "VALSARTAN",
+      "atc_code": "C09CA03",
+      "rxcui": "69749",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "valsartan",
+      "atc_class": "Angiotensin II Receptor Blockers (ARBs)",
+      "atc_class_zh": "血管收縮素受體阻斷劑（降壓藥）",
+      "default_indication": "Hypertension",
+      "is_non_conmed": false,
+      "aliases": [
+        "diovan",
+        "valsartan",
+        "得安穩"
+      ]
+    },
+    {
+      "cmdecod": "BISOPROLOL",
+      "atc_code": "C07AB07",
+      "rxcui": "19484",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "bisoprolol",
+      "atc_class": "Beta Blocking Agents, Selective",
+      "atc_class_zh": "選擇性乙型阻斷劑",
+      "default_indication": "Hypertension / Tachycardia",
+      "is_non_conmed": false,
+      "aliases": [
+        "concor",
+        "bisoprolol",
+        "bisop",
+        "康肯",
+        "百適歐"
+      ]
+    },
+    {
+      "cmdecod": "FUROSEMIDE",
+      "atc_code": "C03CA01",
+      "rxcui": "4603",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "furosemide",
+      "atc_class": "High-Ceiling Diuretics (Sulfonamides)",
+      "atc_class_zh": "亨利氏環利尿劑",
+      "default_indication": "Edema / Fluid Overload",
+      "is_non_conmed": false,
+      "aliases": [
+        "lasix",
+        "furosemide",
+        "rasitol",
+        "來適泄"
+      ]
+    },
+    {
+      "cmdecod": "METFORMIN",
+      "atc_code": "A10BA02",
+      "rxcui": "6809",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "metformin",
+      "atc_class": "Biguanides (Blood Glucose Lowering)",
+      "atc_class_zh": "雙胍類降血糖藥",
+      "default_indication": "Type 2 Diabetes Mellitus",
+      "is_non_conmed": false,
+      "aliases": [
+        "glucophage",
+        "metformin",
+        "bentomin",
+        "loditon",
+        "庫魯化",
+        "泌樂寬",
+        "伏糖"
+      ]
+    },
+    {
+      "cmdecod": "EMPAGLIFLOZIN",
+      "atc_code": "A10BK03",
+      "rxcui": "1545653",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "empagliflozin",
+      "atc_class": "SGLT2 Inhibitors",
+      "atc_class_zh": "SGLT2 抑制劑（降血糖藥）",
+      "default_indication": "Type 2 Diabetes Mellitus",
+      "is_non_conmed": false,
+      "aliases": [
+        "jardiance",
+        "empagliflozin",
+        "恩排糖"
+      ]
+    },
+    {
+      "cmdecod": "SITAGLIPTIN",
+      "atc_code": "A10BH01",
+      "rxcui": "593411",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "sitagliptin",
+      "atc_class": "DPP-4 Inhibitors",
+      "atc_class_zh": "DPP-4 抑制劑（降血糖藥）",
+      "default_indication": "Type 2 Diabetes Mellitus",
+      "is_non_conmed": false,
+      "aliases": [
+        "januvia",
+        "sitagliptin",
+        "佳糖維"
+      ]
+    },
+    {
+      "cmdecod": "INSULIN GLARGINE",
+      "atc_code": "A10AE04",
+      "rxcui": "274783",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "insulin glargine",
+      "atc_class": "Long-Acting Insulins",
+      "atc_class_zh": "長效型胰島素",
+      "default_indication": "Diabetes Mellitus",
+      "is_non_conmed": false,
+      "aliases": [
+        "lantus",
+        "insulin glargine",
+        "蘭德仕"
+      ]
+    },
+    {
+      "cmdecod": "ATORVASTATIN",
+      "atc_code": "C10AA05",
+      "rxcui": "83367",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "atorvastatin",
+      "atc_class": "HMG CoA Reductase Inhibitors (Statins)",
+      "atc_class_zh": "史他汀類降血脂藥",
+      "default_indication": "Hyperlipidemia",
+      "is_non_conmed": false,
+      "aliases": [
+        "lipitor",
+        "atorvastatin",
+        "tulip",
+        "立普妥",
+        "妥寧"
+      ]
+    },
+    {
+      "cmdecod": "ROSUVASTATIN",
+      "atc_code": "C10AA07",
+      "rxcui": "301542",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "rosuvastatin",
+      "atc_class": "HMG CoA Reductase Inhibitors (Statins)",
+      "atc_class_zh": "史他汀類降血脂藥",
+      "default_indication": "Hyperlipidemia",
+      "is_non_conmed": false,
+      "aliases": [
+        "crestor",
+        "rosuvastatin",
+        "冠脂妥"
+      ]
+    },
+    {
+      "cmdecod": "ASPIRIN",
+      "atc_code": "B01AC06",
+      "rxcui": "1191",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "aspirin",
+      "atc_class": "Platelet Aggregation Inhibitors",
+      "atc_class_zh": "抗血小板劑",
+      "default_indication": "Cardiovascular Prophylaxis",
+      "is_non_conmed": false,
+      "aliases": [
+        "bokey",
+        "aspirin",
+        "acetylsalicylic acid",
+        "asa",
+        "伯基",
+        "阿斯匹靈"
+      ]
+    },
+    {
+      "cmdecod": "CLOPIDOGREL",
+      "atc_code": "B01AC04",
+      "rxcui": "32968",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "clopidogrel",
+      "atc_class": "Platelet Aggregation Inhibitors",
+      "atc_class_zh": "抗血小板劑",
+      "default_indication": "Cardiovascular Prophylaxis",
+      "is_non_conmed": false,
+      "aliases": [
+        "plavix",
+        "clopidogrel",
+        "thromboflow",
+        "保栓通",
+        "舒栓寧"
+      ]
+    },
+    {
+      "cmdecod": "ESOMEPRAZOLE",
+      "atc_code": "A02BC05",
+      "rxcui": "283742",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "esomeprazole",
+      "atc_class": "Proton Pump Inhibitors (PPIs)",
+      "atc_class_zh": "質子幫浦抑制劑（胃藥）",
+      "default_indication": "GERD / GI Prophylaxis",
+      "is_non_conmed": false,
+      "aliases": [
+        "nexium",
+        "esomeprazole",
+        "esomep",
+        "耐適恩",
+        "逸潰定"
+      ]
+    },
+    {
+      "cmdecod": "PANTOPRAZOLE",
+      "atc_code": "A02BC02",
+      "rxcui": "40790",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "pantoprazole",
+      "atc_class": "Proton Pump Inhibitors (PPIs)",
+      "atc_class_zh": "質子幫浦抑制劑（胃藥）",
+      "default_indication": "GERD / GI Prophylaxis",
+      "is_non_conmed": false,
+      "aliases": [
+        "pantoloc",
+        "pantoprazole",
+        "保衛康治潰樂",
+        "盼胃樂"
+      ]
+    },
+    {
+      "cmdecod": "FAMOTIDINE",
+      "atc_code": "A02BA03",
+      "rxcui": "4278",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "famotidine",
+      "atc_class": "H2-Receptor Antagonists",
+      "atc_class_zh": "H2 受體阻斷劑（胃藥）",
+      "default_indication": "Gastritis / GI Prophylaxis",
+      "is_non_conmed": false,
+      "aliases": [
+        "gaster",
+        "famotidine",
+        "famo",
+        "胃潰寧",
+        "法莫替丁"
+      ]
+    },
+    {
+      "cmdecod": "KETOROLAC",
+      "atc_code": "M01AB15",
+      "rxcui": "35827",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "ketorolac",
+      "atc_class": "NSAIDs (Acetic Acid Derivatives)",
+      "atc_class_zh": "非類固醇消炎止痛藥（NSAID）",
+      "default_indication": "Acute Pain",
+      "is_non_conmed": false,
+      "aliases": [
+        "ketorolac",
+        "toradol",
+        "ketolac",
+        "keto 30mg",
+        "keto 10mg",
+        "keto inj",
+        "克多羅多克",
+        "克痛"
+      ]
+    },
+    {
+      "cmdecod": "IBUPROFEN",
+      "atc_code": "M01AE01",
+      "rxcui": "5640",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "ibuprofen",
+      "atc_class": "NSAIDs (Propionic Acid Derivatives)",
+      "atc_class_zh": "非類固醇消炎止痛藥（NSAID）",
+      "default_indication": "Pain / Inflammation",
+      "is_non_conmed": false,
+      "aliases": [
+        "ibuprofen",
+        "advil",
+        "purfen",
+        "macsafe",
+        "布洛芬",
+        "普服芬"
+      ]
+    },
+    {
+      "cmdecod": "DICLOFENAC",
+      "atc_code": "M01AB05",
+      "rxcui": "3355",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "diclofenac",
+      "atc_class": "NSAIDs (Acetic Acid Derivatives)",
+      "atc_class_zh": "非類固醇消炎止痛藥（NSAID）",
+      "default_indication": "Pain / Inflammation",
+      "is_non_conmed": false,
+      "aliases": [
+        "voltaren",
+        "diclofenac",
+        "cataflam",
+        "服他寧",
+        "克他服寧"
+      ]
+    },
+    {
+      "cmdecod": "CELECOXIB",
+      "atc_code": "M01AH01",
+      "rxcui": "140587",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "celecoxib",
+      "atc_class": "COX-2 Selective Inhibitors",
+      "atc_class_zh": "COX-2 選擇性消炎止痛藥",
+      "default_indication": "Arthritis / Chronic Pain",
+      "is_non_conmed": false,
+      "aliases": [
+        "celebrex",
+        "celecoxib",
+        "希樂葆"
+      ]
+    },
+    {
+      "cmdecod": "TRAMADOL",
+      "atc_code": "N02AX02",
+      "rxcui": "10689",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "tramadol",
+      "atc_class": "Other Opioids (Analgesics)",
+      "atc_class_zh": "中樞型止痛藥（類鴉片）",
+      "default_indication": "Moderate to Severe Pain",
+      "is_non_conmed": false,
+      "aliases": [
+        "tramal",
+        "tramadol",
+        "muaction",
+        "舒敏痛",
+        "頓痛停"
+      ]
+    },
+    {
+      "cmdecod": "MORPHINE",
+      "atc_code": "N02AA01",
+      "rxcui": "7052",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "morphine",
+      "atc_class": "Natural Opium Alkaloids",
+      "atc_class_zh": "鴉片類強效止痛藥",
+      "default_indication": "Severe Pain",
+      "is_non_conmed": false,
+      "aliases": [
+        "morphine",
+        "mst",
+        "嗎啡"
+      ]
+    },
+    {
+      "cmdecod": "CEFAZOLIN",
+      "atc_code": "J01DB04",
+      "rxcui": "2180",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "cefazolin",
+      "atc_class": "First-Generation Cephalosporins",
+      "atc_class_zh": "第一代頭孢菌素抗生素",
+      "default_indication": "Bacterial Infection / Surgical Prophylaxis",
+      "is_non_conmed": false,
+      "aliases": [
+        "cefazolin",
+        "cez",
+        "kefzol",
+        "cefamezin",
+        "賜福樂素",
+        "頭孢唑林"
+      ]
+    },
+    {
+      "cmdecod": "AMOXICILLIN / CLAVULANIC ACID",
+      "atc_code": "J01CR02",
+      "rxcui": "19711",
+      "rxcui_tty": "MIN",
+      "rxnorm_name": "amoxicillin / clavulanate",
+      "atc_class": "Beta-Lactam Antibacterials, Penicillins",
+      "atc_class_zh": "盤尼西林類複方抗生素",
+      "default_indication": "Bacterial Infection",
+      "is_non_conmed": false,
+      "aliases": [
+        "augmentin",
+        "curam",
+        "soonmelt",
+        "co-amoxiclav",
+        "amoxicillin/clavulanate",
+        "amoxicillin / clavulanate",
+        "amoxicillin-clavulanate",
+        "amoxicillin clavulanate",
+        "amoxicillin/clavulanic acid",
+        "amoxicillin / clavulanic acid",
+        "amoxicillin-clavulanic acid",
+        "安滅菌",
+        "諾快寧"
+      ]
+    },
+    {
+      "cmdecod": "AMOXICILLIN",
+      "atc_code": "J01CA04",
+      "rxcui": "723",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "amoxicillin",
+      "atc_class": "Penicillins with Extended Spectrum",
+      "atc_class_zh": "廣效型盤尼西林類抗生素",
+      "default_indication": "Bacterial Infection",
+      "is_non_conmed": false,
+      "aliases": [
+        "amoxicillin",
+        "amoxil",
+        "安蒙西林"
+      ]
+    },
+    {
+      "cmdecod": "PENICILLIN V",
+      "atc_code": "J01CE02",
+      "rxcui": "7984",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "penicillin V",
+      "atc_class": "Beta-Lactamase Sensitive Penicillins",
+      "atc_class_zh": "盤尼西林類抗生素",
+      "default_indication": "Bacterial Infection",
+      "is_non_conmed": false,
+      "aliases": [
+        "penicillin v",
+        "phenoxymethylpenicillin",
+        "青黴素v",
+        "苯氧甲基青黴素",
+        "盤尼西林v"
+      ]
+    },
+    {
+      "cmdecod": "LEVOFLOXACIN",
+      "atc_code": "J01MA12",
+      "rxcui": "82122",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "levofloxacin",
+      "atc_class": "Fluoroquinolones",
+      "atc_class_zh": "氟喹諾酮類抗生素",
+      "default_indication": "Pneumonia / UTI",
+      "is_non_conmed": false,
+      "aliases": [
+        "cravit",
+        "levofloxacin",
+        "可樂必妥"
+      ]
+    },
+    {
+      "cmdecod": "AZITHROMYCIN",
+      "atc_code": "J01FA10",
+      "rxcui": "18631",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "azithromycin",
+      "atc_class": "Macrolides",
+      "atc_class_zh": "巨環類抗生素",
+      "default_indication": "Respiratory Tract Infection",
+      "is_non_conmed": false,
+      "aliases": [
+        "zithromax",
+        "azithromycin",
+        "日舒"
+      ]
+    },
+    {
+      "cmdecod": "ONDANSETRON",
+      "atc_code": "A04AA01",
+      "rxcui": "26225",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "ondansetron",
+      "atc_class": "Serotonin (5HT3) Antagonists (Antiemetics)",
+      "atc_class_zh": "5-HT3 止吐劑",
+      "default_indication": "Nausea / Vomiting",
+      "is_non_conmed": false,
+      "aliases": [
+        "zofran",
+        "ondansetron",
+        "setron",
+        "supren",
+        "卓弗蘭",
+        "樞復寧"
+      ]
+    },
+    {
+      "cmdecod": "METOCLOPRAMIDE",
+      "atc_code": "A03FA01",
+      "rxcui": "6915",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "metoclopramide",
+      "atc_class": "Propulsives (Antiemetics)",
+      "atc_class_zh": "腸胃蠕動促進暨止吐劑",
+      "default_indication": "Nausea / Vomiting",
+      "is_non_conmed": false,
+      "aliases": [
+        "primperan",
+        "metoclopramide",
+        "promeran",
+        "胃明朗",
+        "腹寧朗"
+      ]
+    },
+    {
+      "cmdecod": "LOPERAMIDE",
+      "atc_code": "A07DA03",
+      "rxcui": "6468",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "loperamide",
+      "atc_class": "Antipropulsives (Antidiarrheals)",
+      "atc_class_zh": "止瀉劑",
+      "default_indication": "Diarrhea",
+      "is_non_conmed": false,
+      "aliases": [
+        "imodium",
+        "loperamide",
+        "loperam",
+        "易蒙停",
+        "肚寧"
+      ]
+    },
+    {
+      "cmdecod": "CETIRIZINE",
+      "atc_code": "R06AE07",
+      "rxcui": "20610",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "cetirizine",
+      "atc_class": "Piperazine Derivatives (Antihistamines)",
+      "atc_class_zh": "第二代抗組織胺",
+      "default_indication": "Allergic Rhinitis / Skin Rash",
+      "is_non_conmed": false,
+      "aliases": [
+        "zyrtec",
+        "cetirizine",
+        "cetia",
+        "驅異樂",
+        "勝克敏"
+      ]
+    },
+    {
+      "cmdecod": "DIPHENHYDRAMINE",
+      "atc_code": "R06AA02",
+      "rxcui": "3498",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "diphenhydramine",
+      "atc_class": "Aminoalkyl Ethers (Antihistamines)",
+      "atc_class_zh": "第一代抗組織胺",
+      "default_indication": "Allergic Reaction / Pre-medication",
+      "is_non_conmed": false,
+      "aliases": [
+        "benadryl",
+        "diphenhydramine",
+        "vena",
+        "衛那",
+        "鹽酸二苯胺明"
+      ]
+    },
+    {
+      "cmdecod": "CHLORPHENIRAMINE",
+      "atc_code": "R06AB04",
+      "rxcui": "2400",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "chlorpheniramine",
+      "atc_class": "Substituted Alkylamines (Antihistamines)",
+      "atc_class_zh": "抗組織胺",
+      "default_indication": "Allergic Symptoms / Pruritus",
+      "is_non_conmed": false,
+      "aliases": [
+        "chlorpheniramine",
+        "ctm",
+        "piriton",
+        "克敏能"
+      ]
+    },
+    {
+      "cmdecod": "DEXAMETHASONE",
+      "atc_code": "H02AB02",
+      "rxcui": "3264",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "dexamethasone",
+      "atc_class": "Glucocorticoids (Corticosteroids)",
+      "atc_class_zh": "糖皮質類固醇",
+      "default_indication": "Pre-medication / Inflammation",
+      "is_non_conmed": false,
+      "aliases": [
+        "decadron",
+        "dexamethasone",
+        "dexa",
+        "dorison",
+        "地塞米松",
+        "得佳隆"
+      ],
+      "route_atc_overrides": {
+        "ophthalmic_otic": {
+          "atc_code": "S01BA01",
+          "atc_class": "Ophthalmological Corticosteroids",
+          "atc_class_zh": "眼科／耳科局部類固醇"
+        }
+      }
+    },
+    {
+      "cmdecod": "METHYLPREDNISOLONE",
+      "atc_code": "H02AB04",
+      "rxcui": "6902",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "methylprednisolone",
+      "atc_class": "Glucocorticoids (Corticosteroids)",
+      "atc_class_zh": "糖皮質類固醇（注射／口服）",
+      "default_indication": "Inflammation / Immunosuppression",
+      "is_non_conmed": false,
+      "aliases": [
+        "methylprednisolone",
+        "solu-medrol",
+        "medrol",
+        "甲基培尼皮質醇"
+      ]
+    },
+    {
+      "cmdecod": "PREDNISOLONE",
+      "atc_code": "H02AB06",
+      "rxcui": "8638",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "prednisolone",
+      "atc_class": "Glucocorticoids (Corticosteroids)",
+      "atc_class_zh": "口服類固醇",
+      "default_indication": "Inflammation / Allergic Rash",
+      "is_non_conmed": false,
+      "aliases": [
+        "prednisolone",
+        "donison",
+        "compesolon",
+        "普力多寧",
+        "康速龍"
+      ]
+    },
+    {
+      "cmdecod": "ZOLPIDEM",
+      "atc_code": "N05CF02",
+      "rxcui": "39993",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "zolpidem",
+      "atc_class": "Benzodiazepine Related Drugs (Hypnotics)",
+      "atc_class_zh": "非苯二氮平類安眠藥",
+      "default_indication": "Insomnia",
+      "is_non_conmed": false,
+      "aliases": [
+        "stilnox",
+        "zolpidem",
+        "zoldem",
+        "semi-nax",
+        "使蒂諾斯",
+        "舒眠諾思",
+        "佐沛眠"
+      ]
+    },
+    {
+      "cmdecod": "LORAZEPAM",
+      "atc_code": "N05BA06",
+      "rxcui": "6470",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "lorazepam",
+      "atc_class": "Benzodiazepine Derivatives (Anxiolytics)",
+      "atc_class_zh": "苯二氮平類抗焦慮藥",
+      "default_indication": "Anxiety / Insomnia",
+      "is_non_conmed": false,
+      "aliases": [
+        "ativan",
+        "lorazepam",
+        "anzepam",
+        "安定文",
+        "安靜錠",
+        "樂穩"
+      ]
+    },
+    {
+      "cmdecod": "ALPRAZOLAM",
+      "atc_code": "N05BA12",
+      "rxcui": "596",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "alprazolam",
+      "atc_class": "Benzodiazepine Derivatives (Anxiolytics)",
+      "atc_class_zh": "苯二氮平類抗焦慮藥",
+      "default_indication": "Anxiety",
+      "is_non_conmed": false,
+      "aliases": [
+        "xanax",
+        "alprazolam",
+        "alpraline",
+        "贊安諾",
+        "安柏寧"
+      ]
+    },
+    {
+      "cmdecod": "DEXTROMETHORPHAN",
+      "atc_code": "R05DA09",
+      "rxcui": "3289",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "dextromethorphan",
+      "atc_class": "Cough Suppressants",
+      "atc_class_zh": "鎮咳劑",
+      "default_indication": "Cough / URI",
+      "is_non_conmed": false,
+      "aliases": [
+        "medicon",
+        "dextromethorphan",
+        "delcopan",
+        "滅咳康",
+        "右美沙芬"
+      ]
+    },
+    {
+      "cmdecod": "ACETYLCYSTEINE",
+      "atc_code": "R05CB01",
+      "rxcui": "197",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "acetylcysteine",
+      "atc_class": "Mucolytics",
+      "atc_class_zh": "化痰劑",
+      "default_indication": "Productive Cough / Sputum",
+      "is_non_conmed": false,
+      "aliases": [
+        "actein",
+        "fluimucil",
+        "acetylcysteine",
+        "nac",
+        "愛克痰",
+        "富露施"
+      ]
+    },
+    {
+      "cmdecod": "GABAPENTIN",
+      "atc_code": "N02BF01",
+      "rxcui": "25480",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "gabapentin",
+      "atc_class": "Gabapentinoids (Neuropathic Pain)",
+      "atc_class_zh": "神經痛治療劑",
+      "default_indication": "Neuropathic Pain",
+      "is_non_conmed": false,
+      "aliases": [
+        "neurontin",
+        "gabapentin",
+        "鎮頑癲"
+      ]
+    },
+    {
+      "cmdecod": "PREGABALIN",
+      "atc_code": "N02BF02",
+      "rxcui": "187832",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "pregabalin",
+      "atc_class": "Gabapentinoids (Neuropathic Pain)",
+      "atc_class_zh": "神經痛治療劑",
+      "default_indication": "Neuropathic Pain",
+      "is_non_conmed": false,
+      "aliases": [
+        "lyrica",
+        "pregabalin",
+        "利瑞卡"
+      ]
+    },
+    {
+      "cmdecod": "POTASSIUM CHLORIDE",
+      "atc_code": "A12BA01",
+      "rxcui": "8591",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "potassium chloride",
+      "atc_class": "Potassium Supplements",
+      "atc_class_zh": "鉀離子補充劑",
+      "default_indication": "Hypokalemia",
+      "is_non_conmed": false,
+      "aliases": [
+        "slow-k",
+        "kcl",
+        "potassium chloride",
+        "氯化鉀",
+        "舒保鉀"
+      ]
+    },
+    {
+      "cmdecod": "SALBUTAMOL",
+      "atc_code": "R03AC02",
+      "rxcui": "435",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "albuterol",
+      "atc_class": "Selective Beta-2-Adrenoreceptor Agonists",
+      "atc_class_zh": "支氣管擴張劑",
+      "default_indication": "Dyspnea / Bronchospasm",
+      "is_non_conmed": false,
+      "aliases": [
+        "ventolin",
+        "salbutamol",
+        "albuterol",
+        "泛得林"
+      ]
+    },
+    {
+      "cmdecod": "CALCIUM CARBONATE",
+      "atc_code": "A12AA04",
+      "rxcui": "1897",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "calcium carbonate",
+      "atc_class": "Calcium Supplements",
+      "atc_class_zh": "鈣質補充劑",
+      "default_indication": "Osteoporosis / Calcium Supplementation",
+      "is_non_conmed": false,
+      "aliases": [
+        "caltrate",
+        "calcium carbonate",
+        "caco3",
+        "挺立",
+        "碳酸鈣"
+      ]
+    },
+    {
+      "cmdecod": "HYDROXYZINE",
+      "atc_code": "N05BB01",
+      "rxcui": "5553",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "hydroxyzine",
+      "atc_class": "Diphenylmethane Derivatives (Antipruritic/Anxiolytic)",
+      "atc_class_zh": "止癢抗組織胺",
+      "default_indication": "Pruritus / Rash",
+      "is_non_conmed": false,
+      "aliases": [
+        "atarax",
+        "hydroxyzine",
+        "vistorine",
+        "安泰樂",
+        "維泰寧"
+      ]
+    },
+    {
+      "cmdecod": "VERAPAMIL",
+      "atc_code": "C08DA01",
+      "rxcui": "11170",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "verapamil",
+      "atc_class": "Phenylalkylamine Derivatives (CCB / Antiarrhythmic)",
+      "atc_class_zh": "非二氫吡啶類鈣離子阻斷劑（抗心律不整／降壓）",
+      "default_indication": "Atrial Fibrillation / Hypertension",
+      "is_non_conmed": false,
+      "aliases": [
+        "verapamil",
+        "isoptin",
+        "心舒平",
+        "維拉帕米"
+      ]
+    },
+    {
+      "cmdecod": "DIGOXIN",
+      "atc_code": "C01AA05",
+      "rxcui": "3407",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "digoxin",
+      "atc_class": "Digitalis Glycosides (Cardiac Therapy)",
+      "atc_class_zh": "強心配醣體（心房顫動／心衰竭）",
+      "default_indication": "Atrial Fibrillation / Heart Failure",
+      "is_non_conmed": false,
+      "aliases": [
+        "digoxin",
+        "lanoxin",
+        "毛地黃",
+        "隆我心"
+      ]
+    },
+    {
+      "cmdecod": "DOCETAXEL",
+      "atc_code": "L01CD02",
+      "rxcui": "72962",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "docetaxel",
+      "atc_class": "Taxanes (Antineoplastic Chemotherapy)",
+      "atc_class_zh": "紫杉醇類抗癌化療藥（基礎腫瘤治療）",
+      "default_indication": "Malignant Neoplasm (Antineoplastic Therapy)",
+      "is_non_conmed": false,
+      "aliases": [
+        "docetaxel",
+        "taxotere",
+        "剋癌易",
+        "歐洲紫杉醇"
+      ]
+    },
+    {
+      "cmdecod": "PACLITAXEL",
+      "atc_code": "L01CD01",
+      "rxcui": "56946",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "paclitaxel",
+      "atc_class": "Taxanes (Antineoplastic Chemotherapy)",
+      "atc_class_zh": "紫杉醇類抗癌化療藥（基礎腫瘤治療）",
+      "default_indication": "Malignant Neoplasm (Antineoplastic Therapy)",
+      "is_non_conmed": false,
+      "aliases": [
+        "paclitaxel",
+        "taxol",
+        "汰癌勝",
+        "太平洋紫杉醇"
+      ]
+    },
+    {
+      "cmdecod": "CARBOPLATIN",
+      "atc_code": "L01XA02",
+      "rxcui": "40048",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "carboplatin",
+      "atc_class": "Platinum Compounds (Antineoplastic Chemotherapy)",
+      "atc_class_zh": "鉑金類抗癌化療藥（基礎腫瘤治療）",
+      "default_indication": "Malignant Neoplasm (Antineoplastic Therapy)",
+      "is_non_conmed": false,
+      "aliases": [
+        "carboplatin",
+        "paraplatin",
+        "卡鉑"
+      ]
+    },
+    {
+      "cmdecod": "CISPLATIN",
+      "atc_code": "L01XA01",
+      "rxcui": "2555",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "cisplatin",
+      "atc_class": "Platinum Compounds (Antineoplastic Chemotherapy)",
+      "atc_class_zh": "鉑金類抗癌化療藥（基礎腫瘤治療）",
+      "default_indication": "Malignant Neoplasm (Antineoplastic Therapy)",
+      "is_non_conmed": false,
+      "aliases": [
+        "cisplatin",
+        "platinol",
+        "順鉑"
+      ]
+    },
+    {
+      "cmdecod": "WARFARIN",
+      "atc_code": "B01AA03",
+      "rxcui": "11289",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "warfarin",
+      "atc_class": "Vitamin K Antagonists (Anticoagulants)",
+      "atc_class_zh": "口服抗凝血劑",
+      "default_indication": "Atrial Fibrillation / Anticoagulation",
+      "is_non_conmed": false,
+      "aliases": [
+        "warfarin",
+        "coumadin",
+        "cofarin",
+        "可化凝",
+        "華法林"
+      ]
+    },
+    {
+      "cmdecod": "LISINOPRIL",
+      "atc_code": "C09AA03",
+      "rxcui": "29046",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "lisinopril",
+      "atc_class": "ACE Inhibitors, Plain",
+      "atc_class_zh": "血管收縮素轉化酶抑制劑（降壓藥）",
+      "default_indication": "Hypertension / Heart Failure",
+      "is_non_conmed": false,
+      "aliases": [
+        "lisinopril",
+        "zestril",
+        "prinivil",
+        "捷賜瑞",
+        "賴諾普利"
+      ]
+    },
+    {
+      "cmdecod": "HYDROCHLOROTHIAZIDE",
+      "atc_code": "C03AA03",
+      "rxcui": "5487",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "hydrochlorothiazide",
+      "atc_class": "Thiazides, Plain (Diuretics)",
+      "atc_class_zh": "噻嗪類利尿劑（降壓藥）",
+      "default_indication": "Hypertension / Edema",
+      "is_non_conmed": false,
+      "aliases": [
+        "hydrochlorothiazide",
+        "hctz",
+        "dichlotride",
+        "雙氫克尿塞",
+        "氫氯噻嗪"
+      ]
+    },
+    {
+      "cmdecod": "SIMVASTATIN",
+      "atc_code": "C10AA01",
+      "rxcui": "36567",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "simvastatin",
+      "atc_class": "HMG CoA Reductase Inhibitors (Statins)",
+      "atc_class_zh": "史他汀類降血脂藥",
+      "default_indication": "Hyperlipidemia",
+      "is_non_conmed": false,
+      "aliases": [
+        "simvastatin",
+        "zocor",
+        "素果"
+      ]
+    },
+    {
+      "cmdecod": "METOPROLOL",
+      "atc_code": "C07AB02",
+      "rxcui": "6918",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "metoprolol",
+      "atc_class": "Beta Blocking Agents, Selective",
+      "atc_class_zh": "選擇性乙型阻斷劑",
+      "default_indication": "Hypertension / Atrial Fibrillation",
+      "is_non_conmed": false,
+      "aliases": [
+        "metoprolol",
+        "betaloc",
+        "lopressor",
+        "舒壓寧"
+      ]
+    },
+    {
+      "cmdecod": "ATENOLOL",
+      "atc_code": "C07AB03",
+      "rxcui": "1202",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "atenolol",
+      "atc_class": "Beta Blocking Agents, Selective",
+      "atc_class_zh": "選擇性乙型阻斷劑",
+      "default_indication": "Hypertension / Arrhythmia",
+      "is_non_conmed": false,
+      "aliases": [
+        "atenolol",
+        "tenormin",
+        "天諾敏"
+      ]
+    },
+    {
+      "cmdecod": "NAPROXEN",
+      "atc_code": "M01AE02",
+      "rxcui": "7258",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "naproxen",
+      "atc_class": "NSAIDs (Propionic Acid Derivatives)",
+      "atc_class_zh": "非類固醇消炎止痛藥（NSAID）",
+      "default_indication": "Pain / Inflammation",
+      "is_non_conmed": false,
+      "aliases": [
+        "naproxen",
+        "aleve",
+        "naposin",
+        "能百鎮"
+      ]
+    },
+    {
+      "cmdecod": "LEVOTHYROXINE",
+      "atc_code": "H03AA01",
+      "rxcui": "10582",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "levothyroxine",
+      "atc_class": "Thyroid Hormones",
+      "atc_class_zh": "甲狀腺素補充劑",
+      "default_indication": "Hypothyroidism",
+      "is_non_conmed": false,
+      "aliases": [
+        "levothyroxine",
+        "eltroxin",
+        "synthroid",
+        "昂特欣"
+      ]
+    },
+    {
+      "cmdecod": "FLUTICASONE",
+      "atc_code": "R03BA05",
+      "rxcui": "41126",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "fluticasone",
+      "atc_class": "Inhaled Glucocorticoids",
+      "atc_class_zh": "吸入性類固醇",
+      "default_indication": "Asthma / COPD",
+      "is_non_conmed": false,
+      "aliases": [
+        "fluticasone propionate",
+        "fluticasone",
+        "flixotide",
+        "輔舒酮"
+      ]
+    },
+    {
+      "cmdecod": "OXYCODONE",
+      "atc_code": "N02AA05",
+      "rxcui": "7804",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "oxycodone",
+      "atc_class": "Natural Opium Alkaloids (Opioid Analgesics)",
+      "atc_class_zh": "鴉片類止痛藥",
+      "default_indication": "Moderate to Severe Pain",
+      "is_non_conmed": false,
+      "aliases": [
+        "oxycodone",
+        "oxycontin",
+        "疼始康定",
+        "羥考酮"
+      ]
+    },
+    {
+      "cmdecod": "PREDNISONE",
+      "atc_code": "H02AB07",
+      "rxcui": "8640",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "prednisone",
+      "atc_class": "Glucocorticoids (Corticosteroids)",
+      "atc_class_zh": "口服類固醇",
+      "default_indication": "Inflammation / Autoimmune",
+      "is_non_conmed": false,
+      "aliases": [
+        "prednisone",
+        "deltasone",
+        "強體松",
+        "培尼松"
+      ]
+    },
+    {
+      "cmdecod": "SERTRALINE",
+      "atc_code": "N06AB06",
+      "rxcui": "36437",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "sertraline",
+      "atc_class": "SSRIs (Antidepressants)",
+      "atc_class_zh": "選擇性血清素回收抑制劑",
+      "default_indication": "Depression / Anxiety",
+      "is_non_conmed": false,
+      "aliases": [
+        "sertraline",
+        "zoloft",
+        "樂復得"
+      ]
+    },
+    {
+      "cmdecod": "CLONAZEPAM",
+      "atc_code": "N03AE01",
+      "rxcui": "2598",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "clonazepam",
+      "atc_class": "Benzodiazepine Derivatives",
+      "atc_class_zh": "苯二氮平類抗焦慮／抗癲癇藥",
+      "default_indication": "Anxiety / Seizure",
+      "is_non_conmed": false,
+      "aliases": [
+        "clonazepam",
+        "rivotril",
+        "利福全"
+      ]
+    },
+    {
+      "cmdecod": "VANCOMYCIN",
+      "atc_code": "J01XA01",
+      "rxcui": "11124",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "vancomycin",
+      "atc_class": "Glycopeptide Antibacterials",
+      "atc_class_zh": "醣肽類抗生素（高警訊靜脈抗生素）",
+      "default_indication": "Severe Gram-Positive Infection",
+      "is_non_conmed": false,
+      "aliases": [
+        "vancomycin",
+        "vancocin",
+        "萬古黴素"
+      ]
+    },
+    {
+      "cmdecod": "PIPERACILLIN / TAZOBACTAM",
+      "atc_code": "J01CR05",
+      "rxcui": "74169",
+      "rxcui_tty": "MIN",
+      "rxnorm_name": "piperacillin / tazobactam",
+      "atc_class": "Combinations of Penicillins, incl. Beta-Lactamase Inhibitors",
+      "atc_class_zh": "廣效複方盤尼西林類抗生素",
+      "default_indication": "Severe Bacterial Infection / Sepsis",
+      "is_non_conmed": false,
+      "aliases": [
+        "piperacillin/tazobactam",
+        "piperacillin / tazobactam",
+        "piperacillin-tazobactam",
+        "tazocin",
+        "zosyn",
+        "特治星"
+      ]
+    },
+    {
+      "cmdecod": "KETOCONAZOLE",
+      "atc_code": "J02AB02",
+      "rxcui": "6135",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "ketoconazole",
+      "atc_class": "Imidazole Derivatives (Strong CYP3A4 Inhibitor Antifungal)",
+      "atc_class_zh": "唑類抗黴菌藥（強效 CYP3A4 抑制劑）",
+      "default_indication": "Fungal Infection",
+      "is_non_conmed": false,
+      "aliases": [
+        "ketoconazole",
+        "nizoral",
+        "克黴樂"
+      ],
+      "route_atc_overrides": {
+        "topical": {
+          "atc_code": "D01AC08",
+          "atc_class": "Imidazole Derivatives (Topical Antifungal — Non-Systemic)",
+          "atc_class_zh": "外用唑類抗黴菌藥（非全身性）"
+        }
+      }
+    },
+    {
+      "cmdecod": "ITRACONAZOLE",
+      "atc_code": "J02AC02",
+      "rxcui": "28031",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "itraconazole",
+      "atc_class": "Triazole Derivatives (Strong CYP3A4 Inhibitor Antifungal)",
+      "atc_class_zh": "三唑類抗黴菌藥（強效 CYP3A4 抑制劑）",
+      "default_indication": "Fungal Infection",
+      "is_non_conmed": false,
+      "aliases": [
+        "itraconazole",
+        "sporanox",
+        "適撲諾"
+      ]
+    },
+    {
+      "cmdecod": "CLARITHROMYCIN",
+      "atc_code": "J01FA09",
+      "rxcui": "21212",
+      "rxcui_tty": "IN",
+      "rxnorm_name": "clarithromycin",
+      "atc_class": "Macrolides (Strong CYP3A4 Inhibitor)",
+      "atc_class_zh": "巨環類抗生素（強效 CYP3A4 抑制劑）",
+      "default_indication": "Bacterial Infection",
+      "is_non_conmed": false,
+      "aliases": [
+        "clarithromycin",
+        "klaricid",
+        "開羅理黴素"
+      ]
+    },
+    {
+      "cmdecod": "OXYCODONE / ACETAMINOPHEN",
+      "atc_code": "N02AJ17",
+      "rxcui": "214183",
+      "rxcui_tty": "MIN",
+      "rxnorm_name": "acetaminophen / oxycodone",
+      "atc_class": "Opioids in Combination with Non-Opioid Analgesics",
+      "atc_class_zh": "鴉片類複方止痛劑",
+      "default_indication": "Moderate to Severe Pain",
+      "is_non_conmed": false,
+      "aliases": [
+        "percocet",
+        "oxycodone/acetaminophen",
+        "oxycodone / acetaminophen",
+        "oxycodone-acetaminophen",
+        "acetaminophen-oxycodone",
+        "羥考酮/乙醯胺酚",
+        "羥考酮複方止痛錠"
+      ]
+    },
+    {
+      "cmdecod": "TRAMADOL / ACETAMINOPHEN",
+      "atc_code": "N02AJ13",
+      "rxcui": "352362",
+      "rxcui_tty": "MIN",
+      "rxnorm_name": "acetaminophen / tramadol",
+      "atc_class": "Opioids in Combination with Non-Opioid Analgesics",
+      "atc_class_zh": "中樞複方止痛劑",
+      "default_indication": "Moderate to Severe Pain",
+      "is_non_conmed": false,
+      "aliases": [
+        "ultracet",
+        "tramadol/acetaminophen",
+        "tramadol / acetaminophen",
+        "tramadol-acetaminophen",
+        "及通安"
+      ]
+    },
+    {
+      "cmdecod": "AMLODIPINE / VALSARTAN",
+      "atc_code": "C09DB01",
+      "rxcui": "729455",
+      "rxcui_tty": "MIN",
+      "rxnorm_name": "amlodipine / valsartan",
+      "atc_class": "Angiotensin II Receptor Blockers and Calcium Channel Blockers",
+      "atc_class_zh": "複方降血壓藥（CCB + ARB）",
+      "default_indication": "Hypertension",
+      "is_non_conmed": false,
+      "aliases": [
+        "exforge",
+        "amlodipine/valsartan",
+        "amlodipine / valsartan",
+        "valsartan/amlodipine",
+        "易安穩"
+      ]
+    },
+    {
+      "cmdecod": "SITAGLIPTIN / METFORMIN",
+      "atc_code": "A10BD07",
+      "rxcui": "729717",
+      "rxcui_tty": "MIN",
+      "rxnorm_name": "metformin / sitagliptin",
+      "atc_class": "Combinations of Oral Blood Glucose Lowering Drugs",
+      "atc_class_zh": "複方口服降血糖藥（DPP-4i + Metformin）",
+      "default_indication": "Type 2 Diabetes Mellitus",
+      "is_non_conmed": false,
+      "aliases": [
+        "janumet",
+        "sitagliptin/metformin",
+        "sitagliptin / metformin",
+        "metformin/sitagliptin",
+        "捷糖穩"
+      ]
+    },
+    {
+      "cmdecod": "SODIUM CHLORIDE 0.9% (FLUSH / DILUENT)",
+      "atc_code": "B05BB01",
+      "rxcui": null,
+      "rxcui_tty": null,
+      "rxnorm_name": null,
+      "atc_class": "IV Flush / Diluent (Non-ConMed Exclusion)",
+      "atc_class_zh": "靜脈沖管／稀釋液（非 ConMed 排除項）",
+      "default_indication": "IV Line Flush / Diluent",
+      "is_non_conmed": true,
+      "aliases": [
+        "normal saline",
+        "0.9% sodium chloride",
+        "0.9% n/s",
+        "n/s flush",
+        "sodium chloride 0.9%",
+        "生理食鹽水",
+        "ns flush"
+      ]
+    },
+    {
+      "cmdecod": "INVESTIGATIONAL PRODUCT (STUDY DRUG)",
+      "atc_code": "STUDY-IP",
+      "rxcui": null,
+      "rxcui_tty": null,
+      "rxnorm_name": null,
+      "atc_class": "Clinical Trial Investigational Product (Log in EX, not CM)",
+      "atc_class_zh": "本試驗研究用藥（登錄於 EX 表單，非 ConMed）",
+      "default_indication": "Protocol Study Treatment",
+      "is_non_conmed": true,
+      "aliases": [
+        "study drug",
+        "investigational product",
+        "ip-2026",
+        "trial drug",
+        "試驗用藥",
+        "研究用藥"
+      ]
+    }
+  ]
+}

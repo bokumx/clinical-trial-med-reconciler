@@ -7,11 +7,21 @@ import os
 import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_ML_DIR = os.path.dirname(os.path.abspath(__file__))
+_REPO_ROOT = os.path.dirname(_ML_DIR)
+_MIMIC_DIR = os.path.join(_REPO_ROOT, "experiments", "mimic_optional")
+sys.path.insert(0, _ML_DIR)
+if os.path.isdir(_MIMIC_DIR):
+    sys.path.insert(0, _MIMIC_DIR)
 
 from drug_dictionary import parse_dose, parse_frequency, standardize_drug
 from reconciliation_engine import reconcile_orders
-from train_small_nlp_model import predict_from_bundle
+
+try:
+    from train_small_nlp_model import predict_from_bundle, scrub_negated_clauses
+except ImportError:  # pragma: no cover - allows zero-dep stdlib test runs without numpy/sklearn
+    predict_from_bundle = None
+    scrub_negated_clauses = None
 
 
 class TestConMedReconciler(unittest.TestCase):
@@ -209,6 +219,8 @@ class TestConMedReconciler(unittest.TestCase):
         self.assertEqual(len(res["edc_proposals"]), 2)
 
     def test_exported_nlp_model_inference(self):
+        if predict_from_bundle is None:
+            self.skipTest("Optional NLP dependencies (numpy/scikit-learn) not installed.")
         root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         weights_path = os.path.join(root_dir, "web", "src", "data", "nlpModelWeights.json")
         if not os.path.exists(weights_path):
@@ -233,8 +245,11 @@ class TestConMedReconciler(unittest.TestCase):
         self.assertEqual(out_mh["linkage"], "MH")
 
     def test_mimic_patient_group_split_zero_leakage(self):
-        import pandas as pd
-        from mimic_iv_adapter import split_mimic_patient_group
+        try:
+            import pandas as pd
+            from mimic_iv_adapter import split_mimic_patient_group
+        except ImportError:
+            self.skipTest("Optional MIMIC-IV adapter / pandas dependency not installed.")
 
         rows = []
         for subj in range(10001, 10041):
@@ -249,8 +264,11 @@ class TestConMedReconciler(unittest.TestCase):
         self.assertGreater(len(te), 0)
 
     def test_mimic_temporal_split_zero_leakage(self):
-        import pandas as pd
-        from mimic_iv_adapter import split_mimic_temporal
+        try:
+            import pandas as pd
+            from mimic_iv_adapter import split_mimic_temporal
+        except ImportError:
+            self.skipTest("Optional MIMIC-IV adapter / pandas dependency not installed.")
 
         patients = pd.DataFrame([
             {"subject_id": 1, "anchor_year_group": "2008 - 2010"},
@@ -316,7 +334,8 @@ class TestConMedReconciler(unittest.TestCase):
 
     def test_negex_negation_scrubber_preserves_contrastive_and_pseudo_negations(self):
         """P0 Regression Guard: NegEx stops at but/但/惟, protects 無效, catches 沒有/denied."""
-        from train_small_nlp_model import scrub_negated_clauses
+        if scrub_negated_clauses is None:
+            self.skipTest("Optional NLP dependencies (numpy/scikit-learn) not installed.")
 
         s1 = scrub_negated_clauses("Patient denies fever but has severe hypertension BP 180/110 requiring Amlodipine.")
         self.assertIn("hypertension", s1.lower())
@@ -480,7 +499,8 @@ class TestConMedReconciler(unittest.TestCase):
 
     def test_round3_negex_v2_comprehensive(self):
         """Round 3 P0 Guard: English ROS list, non-febrile/afebrile, Fever (-), Chinese comma/BP/pseudo-negation."""
-        from train_small_nlp_model import scrub_negated_clauses
+        if scrub_negated_clauses is None:
+            self.skipTest("Optional NLP dependencies (numpy/scikit-learn) not installed.")
 
         s_non = scrub_negated_clauses("Patient is non-febrile and afebrile on exam.")
         self.assertNotIn("febrile", s_non.lower())

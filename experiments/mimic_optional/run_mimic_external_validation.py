@@ -38,7 +38,8 @@ from typing import Dict, List, Optional, Set, Tuple
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(_REPO_ROOT, "ml_pipeline"))
 from drug_dictionary import DRUG_CATALOG, parse_frequency, standardize_drug
 from reconciliation_engine import reconcile_orders
 
